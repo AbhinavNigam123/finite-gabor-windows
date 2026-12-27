@@ -1,0 +1,111 @@
+\subsection{The Constant Term and the Cost of the Two Periods}\label{constant}
+Let $b_d$ be the minimum of $\sum F(z_e)$ over principal angles with one fixed central unit charge, subject to $Cz=2\pi(\mathbf1_b-d^{-2}\mathbf1)$ and with no period constraints. Translate the center to a face on either parity. Here and below we only use $d$ sufficiently large. Define the disk energy of the radial field by summing over unoriented bonds with both endpoints in $B_R(0)$:
+\[
+ \kappa=\lim_{R\to\infty}
+ \left(\sum_{e\subset B_R} F(\beta_e)-2\pi\log R\right).
+\]
+Let $\gamma_{\rm XY}$ be the square-lattice core energy in the convention of Cicalese, Orlando and Ruf \cite[Sec.~7.1]{COR}. Put
+\[
+ H=2\pi\left(c_0-\int_{\R^2/\Z^2}G\right).
+\]
+\begin{theorem}\label{renorm}
+The limit defining $\kappa$ exists and $\kappa-\gamma_{\rm XY}=\Gamma$. As $d\to\infty$ through both parities,
+\begin{align*}
+ b_d&=2\pi\log d+H+\gamma_{\rm XY}+o(1),\\
+ a_d&=2\pi\log d+H+\gamma_{\rm XY}+o(1).
+\end{align*}
+For odd $d$, $a_d=b_d$ and the expansion for $A_d(f_d)$ has $\kappa$ in place of $\gamma_{\rm XY}$. Along even sides,
+\begin{equation}\label{penalty}
+ a_d-b_d=\frac{2\pi^2}{d^2}
+ -\frac{\pi^3\log d}{d^4}+O(d^{-4}).
+\end{equation}
+The last estimate resolves the period correction separately. It does not bound the remainder of the constant-term expansion by $O(d^{-4})$.
+\end{theorem}
+\begin{proof}
+Write $u=\nabla\arg$ on the punctured plane. At a midpoint $p$ of an edge in direction $j$ with $|p|\ge 2$, Taylor expansion about that midpoint gives
+$F(\beta_e)=u_j(p)^2+O(|p|^{-4})$.
+The integral of $u_j^2$ over the unit square about $p$ obeys the same estimate, since its second derivatives are $O(|p|^{-4})$. For each direction these squares tile the plane. The error along the outer circular boundary is $O(R^{-1})$, and the interior errors are summable. Integrating $|u|^2$ on annuli gives the existence of $\kappa$.
+
+Prescribe radial data on the inner unit collar of this disk. The gain from minimizing inside equals the supremum over real phase changes supported at points of distance greater than one from the boundary and inside the disk. No changed bond leaves the disk. These sets exhaust the finite edits, so the gain tends to $\Gamma$. The minimum minus $2\pi\log R$ therefore tends to $\kappa-\Gamma$. To identify this number with the established core constant, take $x_0=(1/2,1/2)$, $\varepsilon=1/(2n+1)$ and physical radius $1/4$ in \cite[Lemmas 7.1 and 7.2]{COR}. Rescaling about $x_0$ gives precisely the half-integer grid and unit collar. The factor $1/2$ in their directed-bond sum counts each unoriented edge once.
+
+For either parity translate the mesh so that the singularity of the periodic field $(G_y,-G_x)$ is at a face center. Write $E_h$ for the energy of its line integrals. The proof of Theorem~\ref{gapinf} gives $E_h-b_d\to\Gamma$ on this mesh as well. Indeed the proof of the relaxed comparison in Section~\ref{global} is independent of parity. Every transplanted edit, reduced to principal increments, has integer charges summing to one. Lemma~\ref{cut} and the relaxed comparison bound its energy below by $b_d$, regardless of the periods. The compactness and lower-bound arguments require only equal circulations.
+
+On a disk of fixed small radius $\rho$ about the singularity, each integral differs from the corresponding radial increment by $O(h)$. The error in energy per edge at mesh distance $r$ is $O(h/(1+r)+h^2)$. Its sum is $O(\rho)$ uniformly for $h<\rho$. Thus the interior energy equals $2\pi\log(\rho/h)+\kappa+O(\rho)+o_h(1)$. Crossing bonds contribute $O(h/\rho)$. The exterior sum converges to the integral of $|\nabla G|^2$ outside this disk. Since $\Delta G=2\pi$ there, integration by parts gives
+\[
+ \int_{\mathbb T^2\setminus B_\rho(b)}|\nabla G|^2
+ =-2\pi\log\rho+H+o_\rho(1).
+\]
+Here the inner boundary has outward normal pointing toward $b$ and the regular part of $G$ is smooth. Send $h$ to zero and then $\rho$ to zero. This gives the claimed expansion of $b_d$. The transfer estimate and the period bound give the other two expansions.
+
+It remains to resolve the even-side correction. Let $z$ minimize the relaxed problem. Put $\tau=\pi/d^2$ and let $m$ be constant on each coordinate direction, with each component equal to $\pm\tau$ according to the nearest allowed periods. Then $z+m$ is feasible after translation and belongs to the convex neighborhood of Proposition~\ref{evenlarge}. Here the cost is the original $F$ even when a shifted angle exceeds $\pi/2$. By reflection the component sums of $\sin z$ vanish. The exact increase is
+\[
+ (1-\cos\tau)(4d^2-b_d).
+\]
+Write the optimum in this sector as $z+m+t$. The variation $t$ is curl-free with zero component sums. The half Hessian along the segment is bounded below by $.0004\|t\|_2^2$. Indeed use $.999$ of the ordinary contributions in the path estimate of Proposition~\ref{evenlarge}, leaving at least $.001\cos(1.03)$ on ordinary bonds. On the central bonds the remaining coefficient is at least $.999(.767)/3-.255>.0004$.
+
+The first variation at $z+m$ applied to $t$ equals
+\[
+ 2\sum_e \sin(m_e)(\cos z_e-1)t_e,
+\]
+since $\cos m_e$ is constant, $z$ is stationary and the component sums of $t$ vanish. Its modulus is $O(\tau)\|t\|_2$. In fact $\sum_e z_e^4=O(1)$ by the uniform square-sum estimate on $y^h$ and the decay $|\beta^h|=O((1+r)^{-1})$. Completing the square bounds the additional improvement by $O(\tau^2)$. Expansion of the exact increase, using $b_d=2\pi\log d+O(1)$, yields \eqref{penalty}.
+\end{proof}
+
+\subsection{Numerical Bounds for the Constant Terms}\label{absolute}
+In the same normalization the following open intervals hold:
+\begin{align*}
+8.17865970936&<\kappa<8.17865970938,\\
+8.11573990245&<\gamma_{\rm XY}<8.11573990250,\\
+-.05566151530&<H+\kappa<-.05566151528,\\
+-.11858132221&<H+\gamma_{\rm XY}<-.11858132216.
+\end{align*}
+We detail the tail estimates since direct truncation of a disk sum would be inadequate at this precision.
+
+\lead{Smooth term.}
+Put $q=e^{-\pi}$, $P=\prod_{n\ge1}(1-q^{2n})$.
+The Jacobi triple product \cite{DLMF} gives $Z$ as $P e^{-\pi x^2}$ times the product, over both signs and $n\ge1$, of
+$1+q^{2n-1}\exp(\pm2\pi(x+\ii y))$.
+On $|x|<1/2$ each of these factors has mean log modulus zero in $y$, by the convergent power series for the logarithm. The logarithmic singularity at the boundary is integrable. At $b$ the single vanishing factor has derivative of modulus $2\pi$, and the remaining variable factors multiply to $P^2$. Thus
+\begin{align*}
+ \int_{\mathbb T^2}G&=\pi/12-\log P,\\
+ c_0&=\pi/4-\log(2\pi)-3\log P,\\
+ H&=-2\pi\log(2\pi e^{-\pi/6}P^2).
+\end{align*}
+
+\lead{Square shells.}
+Let $T_N$ be twice the sum of $F(\beta)$ on horizontal midpoints $(i,j+1/2)$ in $[-N,N]^2$, with weight $1/2$ at $i=\pm N$. If $K$ denotes Catalan's constant, set
+\[
+ S_N=T_N-2\pi\log(2N)+4K.
+\]
+Then $S_N\to\kappa$. Indeed, relative to the inscribed disk the limiting excess is the integral of $|\nabla\arg|^2$ in the corners, namely $-8\int_0^{\pi/4}\log\cos t\,\dd t=2\pi\log2-4K$ by the Fourier series for $\log(2\cos t)$. Boundary weights change the sum by $O(1/N)$.
+
+Rescale the shell between the squares of radii $N$ and $2N$ to the region $\Omega=[-2,2]^2\setminus(-1,1)^2$ with mesh $h=1/N\le1/2$. Write $s=h^2$, $r^2=x^2+y^2$ and
+\[
+ f=y^2/r^4,\qquad g=f/(2r^2)-3f^2/4 .
+\]
+At a horizontal midpoint the exact edge cost is
+$2[1-(1+w)^{-1/2}]$ where $w=sf(1-s/(4r^2))^{-2}$. Consequently
+\[
+ |F(\beta)/s-f-sg|\le3s^2 .
+\]
+Indeed the remainder after $w-3w^2/4$ is at most $5w^3/8$. With $v=s/(4r^2)\le1/16$, use
+$(1-v)^{-2}-1-2v\le3v^2(16/15)^2$ and $(1-v)^{-4}-1\le4v(16/15)^5$. The coefficient of $s^2$ is at most
+$3(16/15)^2/16+3(16/15)^5/4+5(16/15)^6/8<3$.
+
+Use the product of trapezoid in $x$ and midpoint in $y$ on each mesh square, denoted by $Q_h$ after summation with area weights. It gives the exact boundary weights of $T_{2N}-T_N$ after doubling. The fourth partial derivatives, including mixed ones, of $f$ have modulus at most $120$, and second partials of $g$ at most $25$. To see this, use $f=(\Im(1/(x+\ii y)))^2$ and $1/r^2=|1/(x+\ii y)|^2$. Each derivative of order $k$ of a reciprocal factor is bounded by $k!$ here. Apply the product rule to two and four factors respectively. It follows that
+\begin{align*}
+ Q_h f&=\int_\Omega[f+h^2(f_{xx}/12-f_{yy}/24)]+E,\\
+ |E|&\le1.5|\Omega|h^4,\qquad
+ |Q_h g-\textstyle\int_\Omega g|\le25|\Omega|h^2/8 .
+\end{align*}
+For detail, in a single interval of length $h$ compare the endpoint average or midpoint with the integral average by expansion around the center. After subtracting $h^2/12$ times the average second derivative for the trapezoid, the absolute remainder in units of $h^4\sup|f^{(4)}|$ is at most $1/384+1/1920+1/288$. For the midpoint the coefficient is $-h^2/24$ and the remainder at most $1/1920+1/576$. Composing the rules adds at most $1/288$ for the mixed derivative, by the second-order midpoint error on $f_{xx}$. The sum times $120$ is below $1.5$.
+
+Since $2\int_\Omega f=2\pi\log2$, the area $12$ and the preceding bounds give, for a fixed $c$,
+\[
+ |S_{2N}-S_N-c/N^2|\le192/N^4.
+\]
+Sum on dyadic shells and eliminate $c$ with the first difference. This gives
+\[
+ \left|\kappa-\frac{4S_{2N}-S_N}{3}\right|
+ \le\frac{192(1/3+1/15)}{N^4}<\frac{77}{N^4}.
+\]
+For $N=2048$ the last error is below $4.38\cdot10^{-12}$. The code \texttt{absolute.py} rounds each nonnegative cosine down at scale $2^{86}$ by integer square root and allows $16N^2/2^{86}$ for $T_N$. It encloses $\pi$ by Machin's formula, logarithms by the hyperbolic arctangent series, and $K$ by expanding the denominator in $\int_0^1(-\log t)/(1+t^2)\,\dd t$ in powers of $(1-t^2)/2$. The error after 105 terms is at most $2^{-105}$. The product in $H$ is truncated at 12 factors with error in $2\log P$ at most $2q^{26}/(1-q^2)^2$. Combining the rational intervals with Theorem~\ref{gapinf} gives the bounds above.

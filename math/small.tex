@@ -1,0 +1,80 @@
+\section{Certificate for the Remaining Even Sides}\label{small}
+\begin{proposition}
+For each even $4\le d\le22$ the unrestricted minimum has exactly four phase classes, with the nearest periods as in Proposition~\ref{evenlarge}. After translation and reflection to positive component sums, the minimizer is the unique minimum of the convex restriction specified below.
+\end{proposition}
+\begin{proof}
+Write $n=d^2$, $w=2\pi/n$. The following table lists upper bounds from feasible trials and the number of boxes tested in the finite comparison. The box counts include the processed parent boxes. They exclude leaves settled by the initial cap and local tests. The numerical optimizer only proposes the data. The arithmetic verification is in \texttt{even.py} and \texttt{even\_checks.py}.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$d$&4&6&8&10&12\\
+Upper bound&10.017&11.881&13.402&14.657&15.718\\
+Boxes&4308&3320&3236&3278&3100\\\midrule
+$d$&14&16&18&20&22\\
+Upper bound&16.632&17.435&18.149&18.793&19.377\\
+Boxes&2956&3288&3240&3276&3292\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{A local necessary condition.}
+Use the endpoint test of Proposition~\ref{evenlarge}, now with the following tables, respectively for $d=4,6,\ge8$:
+\[
+\begin{gathered}
+\begin{pmatrix}.5&1/6&.075\\.127&.067&.042\end{pmatrix},\quad
+ \begin{pmatrix}.5&1/6&.047&.02\\.17&.11&.05&.03\\.045&.03&.02&.01\end{pmatrix},\\
+ \begin{pmatrix}.5&1/6&.043\\.204&.118&.047\\.079&.056&.026\end{pmatrix}.
+\end{gathered}
+\]
+Off the chosen link the squared gradients sum to at most $H=1.167332$, $1.089266$ and $1.077923$, respectively. For $d\ge8$ every link of a winner has magnitude below $2.65$, since $\cos(2.65)+H-2[.7(2.65-w)-.81]/9<0$. With a single defect, the sum of absolute values along the two three-edge bypasses of any central link of signed angle $x$ is at least $|2\pi-w-x|+|x-w|\ge2\pi-2w$. Thus a central angle cannot exceed $T=2.75,2.52,2.48$ respectively, by $\cos T+H-[.7(2\pi-2w)-1.62]/9<0$.
+
+\lead{Excluding other charge patterns.}
+At $d=4,6$ the positive-cut argument from Section~\ref{station} gives $4[.7(2\pi-w)-1.08]$ for two or more positive units, above the trial. Otherwise use $1-\cos x\ge.86|x|-.41$ on $[-2.65,2.65]$. Three positive units cost at least $3A/2$ where
+$A=2[.86(4\pi-2w)-8(.41)]$, enough in all cases. Individual absolute charges cannot exceed one by $4(2.65)<4\pi-w$.
+
+Two positive cells therefore coexist with one negative. The cut around both positives costs at least $A$. For $j\ge1$ the cells at graph distance at most $j$ from either positive number at most $m_j=4j(j+1)+2$ and have boundary size at most $b_j=16j+8$, by the two lattice diamonds. Distinct layers have disjoint boundary edges. With $T_j=(2\pi-wm_j)_+$, the outward sum is at least $T_j$ when positive. The tangent at $T_j/b_j$ gives cost at least $2b_j(1-\cos(T_j/b_j))$, since the tangent intercept is nonpositive and this tangent supports the whole principal interval. If the negative is outside the first layer, replace $2\pi$ by $4\pi$ for $j=1$. This adds more than $.468$.
+
+Otherwise the negative is adjacent to $p=1$ or 2 positive cells. The other $4-p$ links oriented outward from the negative have signed sum at most $-(2\pi+w-2.65p)$. In the half-cost tangent bounds, subtract $.46$ from the multipliers on these links. Previously they were zero or $\sin(T_1/b_1)$, as these are lateral or first-boundary links. For the new slopes the intercept loss is at most $.109$ per link by $1-\cos x\ge.46|x|-.109$. Thus the gain is at least $2[.46(2\pi+w-2.65p)-.109(4-p)]>.468$. In every case $A+\sum_{j=1}^{d}2b_j(1-\cos(T_j/b_j))+.468$ exceeds the table entry.
+
+\lead{A three-dimensional search with dual lower bounds.}
+Move the defect to the origin of the dual torus. Reflect to make both component sums positive, so each is at least $\pi$ and has the form $(2j+1)\pi$. Orient the four core edges outward in order east, north, west, south, and the remaining edges east and north. Let $A^\top$ now denote divergence with the last redundant coordinate removed, followed by the two component sums with orientation signs. The right hand side $b$ is the singleton divergence followed by $(\pi,\pi)$. Write $C,O$ for the four core rows and other rows of $A$, respectively. The feasible trial $z$ satisfies $A^\top z=b$. Write $w_c$ for its core vector and $z_o$ for the rest. All competitors have core values $w_c+Vt$ where
+\[
+ V=\begin{pmatrix}1&1&0\\1&-1&0\\-1&0&1\\-1&0&-1\end{pmatrix}.
+\]
+The core entries of $z$ lie between 1 and $1.892$ (upper bound $1.746$ for $d>4$), with within-pair differences below $.1$. Thus $|t|_\infty\le4$ by summing and differencing each pair of principal angles. Also $|z_o|<.731$ entrywise. A multiplier $p$ satisfies $\|Ap-\sin z\|_\infty<10^{-10}$ and both final entries exceed $.006$.
+
+For a lower bound take any multiplier $q$ with final coordinates nonnegative and $|Oq|\le.724$ entrywise. Put $s=Cq$, $y=Oq$, $u=\sin z_o$. For $|v|\le.724$ the tangent at $\arcsin v$ supports $1-\cos x$ on the principal interval, by checking the far endpoint at the maximum slope. Its negative intercept is $g(v)=\sqrt{1-v^2}+v\arcsin v-1$. Since $q^\top A^\top(z'-z)\ge0$, the excess of a competitor with core $x=w_c+Vt$ is at least
+\begin{equation}\label{boxbound}
+\begin{gathered}
+2\sum_{i=1}^4(\cos w_{c,i}-\cos x_i-s_i(x_i-w_{c,i}))\\
+ -2\sum_j [g(y_j)-g(u_j)-z_{o,j}(y_j-u_j)] .
+\end{gathered}
+\end{equation}
+With $h=y_j-u_j$, twice the bracket is bounded above by
+\[
+ h^2\left[\frac{1}{\cos z_{o,j}}+
+ \frac{u_j h}{3\cos^3 z_{o,j}}+1.15h^2\right]
+\]
+by $g^{(4)}(v)=(1+2v^2)/(1-v^2)^{5/2}<13.8$.
+
+Bisect the three axes of $[-4,4]^3$ recursively. For a cube of radius $r$ in maximum norm, omit it if a core coordinate at its center exceeds $T+2r$, or if the cube is contained in $|t|_\infty\le.01$. At the center of each other cube seek a multiplier that makes \eqref{boxbound} positive even after subtracting
+$2r\|V^\top(\sin x-s)\|_1+8r^2$. This covers the cube by Taylor's inequality and $V^\top V=\diag(4,2,2)$. The proposed multipliers come from a linearized ordinary-flow solve scaled to respect slope and sign restrictions. A failed proposal simply triggers further subdivision. The boxes counted above include parents. After at most 16 levels no box outside the local region remains.
+
+\lead{Arithmetic implementation.}
+The generator rounds the trial in units of $\pi/S$, rescales to units of $\pi/(nS)$, $S=2^{54}$, routes divergence residuals along a tree and corrects means by constant flows. The resulting integer vector in units $\pi/(n^2 S)$ is checked against the exact linear equations. Multipliers are rounded to multiples of $1/S$ before checking. The displayed decimal cutoffs for trial angles have an additional margin of at least $1000/S$ in the comparison. The stored lower approximation to $\pi$ has error below $10^{-38}$. The fixed-point scale for angles is $S$, with error below $2/S$. All center offsets and radii are dyadic and exact. The cap filter includes slack $1000/S$.
+
+Sines and cosines on $|x|<11$ use degrees 69 and 68 at internal scale $S^2$. The Taylor remainder is below $11^{69}/69!$ and internal flooring contributes at most $11e^{11}/S^2$ by the absolute Taylor majorant. Including final flooring and input errors gives less than $10/S$ per value. In the polynomial penalty the stored reciprocal cosine has an additional $10^4/S$. Even ignoring its favorable sign, $|\cos z_{o,j}|>.74$, $|h|<1.41$ give an absolute allowance $10^5/S$ per ordinary term by the product rule including all integer floors. There are fewer than 1000 such terms. For the four core terms and the cube correction $|s_i|<25$, $r\le2$ give an additional $10^5/S$ in total. Thus the accumulated error is below $10^{-7}$, against a checked positive margin of $5\cdot10^{-7}$. Only the search for proposed witnesses uses floating point. The final inequalities use integer arithmetic.
+
+\lead{The remaining neighborhood.}
+Here each core angle differs from the trial by at most $.02$. Expand the full cost about $z$. The linear term is at least twice the product of the last two multipliers with the increments of the corresponding sums, up to $2\cdot10^{-10}(2n)2\pi$. The four core remainders total at least $-4(.02)^2$. Ordinary remainders are nonnegative by the endpoint test. Any increase in a component sum is at least $2\pi$ and hence impossible at or below trial cost. With the nearest means, all ordinary remainders together are below $.00161$. Every ordinary deviation is therefore below $.069$ by $R(.731,.069)>.00161$ and the far endpoint test. Thus the minimum is attained in the convex region given by $|t|_\infty\le.01$, ordinary magnitudes at most $.8$ and $A^\top z'=b$.
+
+For $d\ge6$ strict convexity there follows from the disjoint first detours since $\cos(.8)/3>-\cos(1.766)$. At side four the last two core trial angles are below $1.054$. Delete the source column in $C,O$ to give $C',O'$. Given a core variation $Vt$, the minimum squared ordinary norm under the homogeneous equations equals $t^\top Gt$, with
+\[
+\begin{gathered}
+G=V^\top C'(O'^\top O')^{-1}C'^\top V\\
+ =\begin{pmatrix}20/7&0&0\\0&134/119&-36/119\\0&-36/119&134/119\end{pmatrix}.
+\end{gathered}
+\]
+This follows by least squares. The following lower bound for half the Hessian, after minimization over ordinary variations, is positive definite by rational elimination:
+\[
+ .69G+V^\top\diag(-.34,-.34,.46,.46)V.
+\] Purely ordinary variations have strictly positive cost. Hence there is one minimizer for the positive nearest means. The two reflections and the period equations give precisely four phase classes, as claimed.
+\end{proof}

@@ -1,0 +1,26 @@
+Checking Base
+Checking Bounds
+Checking Cells
+Checking Trig
+'Gabor.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gabor.trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroundState
+'Gabor.exists_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Minimal
+'Gabor.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gabor.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gabor.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fourier
+'Gabor.fourier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Split
+'Gabor.cost_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transform
+Checking Coordinates
+Checking Completeness
+Checking Descent
+'Gabor.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counterexample
+'Gabor.counterexample25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gabor.not_exactOptimality25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Local
+'Gabor.no_local_minimum25' depends on axioms: [propext, Classical.choice, Quot.sound]

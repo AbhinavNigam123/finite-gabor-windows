@@ -1,0 +1,64 @@
+\subsection{Relaxation After Imposing the Periods}\label{sus}
+The uniform period shift is a trial field. The improvement upon reoptimizing its nonconstant part has a separate limit. Orient all lattice links to the right and upward. Write $\mathcal H$ for the closed space of curl-free real $\ell^2$ fields on the infinite grid.
+\begin{proposition}\label{response}
+After centering and extension by zero on the complement of a fundamental square, $z^h-\beta^h$ converges strongly in $\ell^2$ to a field $y_*$. Set $z_*=\beta+y_*$ and define
+\[
+\begin{split}
+ \chi=\sup_{v\in\mathcal H}\bigg\{&
+ 2\sum_e(1-\cos z_{*,e})v_e\\
+ &{}-\sum_e\cos(z_{*,e})v_e^2\bigg\}.
+\end{split}
+\]
+Then $0<\chi<\infty$. For $\tau=\pi/d^2$ and even $d$,
+\begin{equation}\label{responseeq}
+ a_d-b_d=(1-\cos\tau)(4d^2-b_d)-\chi\tau^2+o(\tau^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every subsequential limit in the gap proof attains $-\Gamma$ for $\mathcal L$. Any two agree on central bonds, and the ordinary angles stay in $[-.76,.76]$. Strict convexity there rules out distinct limits since their midpoint belongs to $\mathcal H$, on which $\mathcal L\ge-\Gamma$ by density. Thus local convergence holds along the full sequence. In the Fatou argument add a single summable correction, large enough also on the fixed inner box, to make the summands nonnegative. Their sums converge to the sum of their pointwise limits. Their tails are consequently uniformly small, by subtraction of a fixed finite partial sum. The exterior quadratic lower bound then gives strong convergence. The $1/r$ bound on $\beta^h$ also gives strong $\ell^4$ convergence of $z^h$. Hence $1-\cos z^h\to 1-\cos z_*$ in $\ell^2$, by the mean value theorem and H\"older's inequality.
+
+The quadratic term is coercive on $\mathcal H$. Every central value of a variation is the signed sum along its three-edge detour, and these four paths are disjoint. The ordinary weights are at least $\cos(.76)$ and the central weights vanish. The supremum is therefore finite. The gradient of the indicator of the northeast vertex of the central face pairs positively with $1-\cos z_*$. Its two incoming weights are one and the two outgoing weights are strictly smaller. Taking a small positive multiple gives strict positivity.
+
+Choose the nearest period sector with both components of $m$ equal to $\tau$. The coercivity and linear estimate in Theorem~\ref{renorm} imply that the optimizing correction is $t=\tau v^h$ with $\|v^h\|_2=O(1)$. Indeed $t$ is a periodic gradient by path integration, since its curl and its component sums vanish. For any bounded family of periodic gradients $v$, changing $z^h+m$ to $z^h+m+\tau v$ gives a gain which, divided by $\tau^2$, equals
+\[
+\begin{split}
+ \frac{2\sin\tau}{\tau}\sum_e(1-\cos z^h_e)v_e
+ -\sum_e\cos(z^h_e)v_e^2+O(\tau).
+\end{split}
+\]
+The remainder is uniform since $\sum|v_e|^3\le\|v\|_2^3$. A weak cluster point of extended $v^h$ is curl-free by testing fixed squares. Strong convergence of the linear coefficient and Fatou for the nonnegative quadratic terms bound the upper limit by $\chi$. Conversely, any fixed finite gradient can be periodized for all sufficiently large $d$ and used as a competitor after multiplication by $\tau$. Density and continuity give the lower bound.
+\end{proof}
+
+\begin{corollary}\label{quadratic}
+Define $\chi_d$ by the same supremum as $\chi$, with $z^h$ in place of $z_*$ and periodic gradients in place of $\mathcal H$. The gain $G_d$ over the uniform shift obeys
+\[
+ G_d/\tau^2=\chi_d+O(\tau^2)
+\]
+along even sides. In particular $\chi_d\to\chi$.
+\end{corollary}
+\begin{proof}
+Denote the finite quadratic functional by $Q_d$. Its negative quadratic part has a uniform coercivity constant by the detour argument. The linear coefficient is bounded in $\ell^2$, so the maximizer $v_0$ has bounded norm. For shifts with both components $\sigma\tau$, where $\sigma=\pm1$, parameterize the correction as $\sigma\tau v$. On any fixed norm ball Taylor's formula gives the gain divided by $\tau^2$ as
+\[
+ Q_d(v)+\sigma\tau B_d(v)+O(\tau^2),\quad
+ B_d(v)=\sum_e\sin z^h_e(v_e^2+v_e^3/3).
+\]
+Here the linear term is evaluated exactly as in the preceding proof, and $\sin(\tau)/\tau=1+O(\tau^2)$. The quadratic and cubic terms have uniform remainders because $\sum |v_e|^k\le\|v\|_2^k$ for $k\ge2$. On the ball $B_d$ has a uniform Lipschitz bound. The actual maximizers for both signs lie on such a ball by the Hessian estimate above. The quadratic loss relative to $v_0$ dominates a fixed multiple of $\|v-v_0\|_2^2$. Completing the square, and testing $v_0$ for the reverse inequality, gives $\chi_d+\sigma\tau B_d(v_0)+O(\tau^2)$ at the maximum. Reflection gives equal gains for the two signs. Averaging proves the estimate.
+\end{proof}
+
+\begin{table}[htbp]
+\caption{Finite-side checks of the period correction. Here $G_d$ is the energy gained by optimizing after the uniform shift.}
+\label{numericalperiods}
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$d$ & $b_d-2\pi\log d$ & $d^2(a_d-b_d)$ & $G_d/\tau^2$\\
+\midrule
+32 & $-.100819$ & 19.54889 & 8.90698\\
+64 & $-.113307$ & 19.68598 & 9.08259\\
+128 & $-.117054$ & 19.72456 & 9.13618\\
+256 & $-.118147$ & 19.73522 & 9.15214\\
+512 & $-.118460$ & 19.73813 & 9.15681\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{numericalperiods} reports floating-point checks using \texttt{periods.py}. We solve the discrete Poisson equation for the initial flow, then subtract the projection of the sine field onto periodic gradients until its divergence is small. For the shifted sector we solve for $t/\tau$ and evaluate the gain after subtracting the vanishing first variation at $z^h$. On the displayed grids the ratio $(G_d/\tau^2-\chi_d)/\tau^2$ lay between $2.46$ and $2.62$. This is a consistency check on Corollary~\ref{quadratic}. We claim no numerical enclosure of $\chi$.

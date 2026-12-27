@@ -1,0 +1,160 @@
+\section{How Many Zak Entries Must Change?}\label{support}
+Let $K$ count the sites where an admissible phase array $v$ differs from the Hermite phase, after the best common phase adjustment. We give two necessary conditions. Neither purports to be a sharp tradeoff.
+\begin{theorem}\label{supportlaw}
+There are constants $c,\eta>0$ such that for every sufficiently large odd $d$ and $K\le\eta d^2$,
+\[
+ A_d(v)-a_d\ge c(K+1)^{-3}.
+\]
+For every $\nu>0$, suppose $A_d(v)-a_d=O(d^{-4-\nu})$ along odd sides. Write $W=Z_g/|Z_g|$. For every fixed $B\ge0$,
+\begin{equation}\label{density}
+ \max_{|\xi|=1}\frac{\#\{p:|v(p)-\xi W(p)|\le B d^{-2-\nu}\}}{d^2}
+ \longrightarrow0 .
+\end{equation}
+In particular, exact minimizers satisfy $K/d^2\to1$.
+\end{theorem}
+\begin{proof}
+Set $h=1/d$. At a site $p$ define the torque of a nonvanishing field $U$ as
+\[
+ T_p(U)=\sum_{q\sim p}\Im\frac{L_{pq}U(q)/U(p)}
+ {|L_{pq}U(q)/U(p)|},
+\]
+where $L_{pq}$ transports a neighbor as in the magnetic adjacency matrix. Thus the upward factor is $e^{-2\pi\ii xh}$ at horizontal position $x$. Only the phases enter. Increasing the center phase by $T_p/4$ decreases the energy by at least $T_p^2/4$, since the derivative is $-2T_p$ and the absolute second derivative is at most eight. Such gains add at pairwise nonadjacent centers.
+
+\lead{Transfer of the local derivative.}
+Write $U$ for the unnormalized finite ground transform after division by a positive scalar. By \cite[Sec.~3, (U11), App.~A, (A7)--(A9)]{Park},
+\begin{equation}\label{remainder}
+\begin{gathered}
+ U=Z+h^2\Psi+R,\qquad \|R\|_\infty=O(h^3),\\
+ \left(h^2\sum_p |R(p)|^2\right)^{1/2}=O(h^4).
+\end{gathered}
+\end{equation}
+Here $Z$ is as in Section~\ref{gaplimit}. Absorb the fixed Gaussian normalization into the same scalar and into $\Psi$, the Zak transform of a polynomial times that Gaussian. Both functions are real analytic by local normal convergence of the complexified series. For the second estimate, the unscaled short Zak transform multiplies the squared Euclidean norm by $d$ by Parseval. Thus $h^2$ times its squared norm is the squared norm in Park's (A7), up to the bounded rescaling.
+
+Use local coordinates $(X,Y)$ centered at $b$ and $r^2=X^2+Y^2$. Assume $C_0h\le r\le\rho_0$ with $C_0$ sufficiently large and $\rho_0$ small. Put $u_q=L_{pq}U(q)/U(p)-1$ and define $v_q$ likewise from $Z$. The simple zero and \eqref{remainder} imply
+\[
+ |u_q|+|v_q|=O(h/r),\qquad
+ |u_q-v_q|=O(h^3/r^2).
+\]
+Indeed the transported first difference of $U-Z$ is $O(h^3)$, its value is $O(h^2)$ and the first difference of $Z$ is $O(h)$. The ground eigen-equation implies $\Im\sum u_q=0$ exactly by conjugating the oscillator with the short transform. Also $\Im\sum v_q=O(h^4/r)$ since
+\[
+ [\partial_x^2+(\partial_y-2\pi\ii x)^2]Z=-2\pi Z
+\]
+termwise, and the centered differences have fourth-order Taylor remainders before division by $Z$. The nonlinear remainder $J(u)=\Im(u)(|1+u|^{-1}-1)$ has derivative $O(|u|)$ near zero. Splitting the torque into its linear part and $\sum J$ therefore gives
+\[
+ T_p(U)-T_p(Z)=O(h^4/r^3).
+\]
+
+\lead{A sector with a fixed sign.}
+Let $V=(X+\ii Y)/r$ and use no magnetic transport for its torque, denoted by $T_p^0(V)$. The connection-corrected phase derivative of $Z$ equals $\nabla\arg(X+\ii Y)$ plus a smooth divergence-free vector field near $b$, by the representation using $G$. Write $a$ and $s$ for their respective line integrals on each outgoing bond. They are $O(h/r)$ and $O(h)$. On opposite bonds the sums of the two $a$ values and the two $s$ values are respectively $O(h^2/r^2)$ and $O(h^2)$. Over all four bonds $\sum s=O(h^4)$ by zero divergence and centered Taylor expansion. Now $\sin(a+s)-\sin a-s$ is odd under simultaneous negation, with partial derivatives $O(h^2/r)$ and $O(h^2/r^2)$ respectively. Pairing opposite bonds yields
+$T_p(Z)-T_p^0(V)=O(h^4/r^3)$.
+
+For $X>Y>0$, put $D(t)=(r^2+h^2-2ht)^{-1/2}-(r^2+h^2+2ht)^{-1/2}$. Direct substitution gives
+\begin{align*}
+ T_p^0(V)&=h[YD(X)-XD(Y)]/r\\
+ &\ge\frac{5h^4XY(X^2-Y^2)}{r(r^2+h^2)^{7/2}} .
+\end{align*}
+The linear terms cancel, the cubic terms give the lower bound and all subsequent odd terms contribute positively. Consequently $T_p(U)\ge c_1 h^4/r^4$ in the sector $1/4\le Y/X\le1/2$ for $C_0h\le r\le\rho_0$, decreasing $\rho_0$ if needed.
+
+For the packing argument let $M=\lceil\sqrt{K+1}\rceil$. The part of the sector between radii $L_*Mh,2L_*Mh$ contains at least $2M^2$ centers whose five-site neighborhoods are disjoint, for a fixed sufficiently large $L_*$. Indeed inscribe an axis-parallel square of side proportional to $L_*Mh$ and take every third mesh point in each direction. Choose $\eta$ small so the annulus stays in the preceding range. At least $M^2$ neighborhoods survive $K$ edits. Their simultaneous improvements total at least a constant times $M^2 M^{-8}$, proving the first assertion.
+
+\lead{The torque away from the singularity.}
+On compact subsets of the open cell away from $b$, replace $U$ in $\sum J(u_q)$ by $Z+h^2\Psi$. By \eqref{remainder}, $|R|\le h^{7/2}$ except on $O(d)$ sites. Discard those and their neighbors. The induced error in $\sum J$ is then $O(h^{9/2})$. The linear part for $U$ vanishes identically.
+
+The smooth replacement sum is real analytic in position and step size near step zero. It is even in the step by edge pairing. The coefficient of $h^2$ vanishes. Indeed it is
+$-2\nabla\log|Z|\cdot(G_y,-G_x)=0$
+from the first-order transported ratios and the quadratic term $-\Im u\,\Re u$ in $J$. Thus $h^{-4}T_p(U)$ converges uniformly off the discarded sites on each such compact set to a real analytic coefficient. That coefficient is nonzero on an open sector by the preceding lower bound and the density of the retained sites. Its zero set has area zero on the connected punctured cell \cite{Mityagin}.
+
+For every $\epsilon>0$, choose finitely many closed rectangles in the nonzero set covering area greater than $1-\epsilon$. On their retained sites $|T_p(U)|\ge c_\epsilon h^4$ for sufficiently large $d$.
+
+\lead{Local stationary replacements.}
+Suppose \eqref{density} fails along a subsequence, with a fraction $\rho>0$ of agreements after a common rotation, which we absorb into $v$. Take the preceding finite rectangles with disjoint interiors and $\epsilon<\rho/4$. Choose exponents
+\[
+ 0<\alpha<b_0<1,\qquad 2-2\alpha<\nu,\qquad
+ 0<\sigma<1-b_0.
+\]
+Use lattice squares of side $R_0=\lfloor h^{-b_0}\rfloor$ and later smaller blocks of side $L=\lfloor h^{-\alpha}\rfloor$, both in lattice steps. We use counting norms and write $D$ for the pair of ordinary forward differences. The sum of $|Dv|^2$ within the rectangles is $O(\log d)$ since removing the transport changes each edge by $O(h)$. Tile their interiors by disjoint $R_0$-squares. Discard leftover strips and squares where $\|Dv\|_2>h^\sigma$. Their combined site fraction is
+$O(hR_0+h^{2-2\sigma}R_0^2\log d)=o(1)$.
+
+On each remaining square lift the phases to real angles $\theta$. The ordinary principal increments are uniformly small, so they sum to zero around each face and integrate on this simply connected square. The transported increments add only $O(h)$ per bond. Replace $\theta$ by the minimizer $\theta_0$ with the same boundary values for a uniformly convex continuation of $F(t)=2(1-\cos t)$ from $|t|\le1$ (extend by matching quadratics). The functional sums over the internal bonds with the same transport. Each trial energy is $O(h^{2\sigma})$ since $hR_0\le h^\sigma$. Consequently every minimizing increment also lies in $[-1,1]$ for large $d$, and $v_0=e^{\ii\theta_0}$ is stationary in the interior for the original energy. In particular $\|Dv_0\|_2=O(h^\sigma)$. The replacements agree on the boundaries with the original array. Uniform convexity and simultaneous replacement give
+\begin{equation}\label{replacebound}
+ \sum_{\rm squares}\|D(\theta-\theta_0)\|_2^2
+ \le C(A_d(v)-a_d)=O(h^{4+\nu}).
+\end{equation}
+Here each boundary site is fixed, including those incident to bonds between distinct squares.
+
+\lead{Interior estimates.}
+We record the local estimates needed on the retained squares. Each estimate is on any fixed concentric fraction strictly inside the square. The notation $D^m$ includes all ordered mixed forward differences and $\Delta$ is the neighbor sum minus four times the central value. For $f=v_0$ or $U$ and any fixed integer $m\ge1$ we claim
+\begin{equation}\label{interior}
+ \|D^m f\|_\infty\le C_m R_0^{-m}(\log R_0)^{C_m}.
+\end{equation}
+For a cutoff field $w$ on a surrounding periodic square of comparable side $L_0$, Parseval and Cauchy--Schwarz give
+\begin{align*}
+ \|D^2w\|_2&=\|\Delta w\|_2,\\
+ \|w\|_\infty&\le C\sqrt{\log R_0}
+ (\|Dw\|_2+R_0^{-1}\|w\|_2).
+\end{align*}
+In the second estimate the squared Fourier norm has weight
+\[
+ R_0^{-2}+4\sum_j\sin^2(\pi k_j/L_0).
+\] The mean of its reciprocal is $O(\log R_0)$ by summing centered frequency shells. On nested squares $P\Subset P'$ separated by a fixed fraction of $R_0$, multiplication by a smooth rescaled cutoff thus gives
+\begin{align*}
+ \|D^2w\|_{2,P}\le C\big(&\|\Delta w\|_{2,P'}
+ +R_0^{-1}\|Dw\|_{2,P'}\\
+ &+R_0^{-2}\|w\|_{2,P'}\big)
+\end{align*}
+and the corresponding local supremum bound with the larger square on the right. Differences of order $j$ of the cutoff cost $O(R_0^{-j})$. The separation absorbs the fixed lattice shifts in the product rule.
+
+Write $a_{pq}=L_{pq}v_0(q)-v_0(p)$. Stationarity gives
+\begin{align*}
+ \Delta v_0(p)={}&-\tfrac12v_0(p)\sum_{q\sim p}|a_{pq}|^2\\
+ &+\sum_{q\sim p}(1-L_{pq})v_0(q).
+\end{align*}
+Pair opposite directions in the last term to write it as first differences times $O(h)$ plus $v_0(p)$ times $O(h^2)$. Each further difference on these coefficients gains a factor $O(h)$. With $X_P=\|D^2v_0\|_{2,P}$, the two local bounds give
+\[
+ X_P\le C/R_0+C h^\sigma\sqrt{\log R_0}\,X_{P''}
+\]
+on three nested squares. Indeed, use $\||a|^2\|_2\le\|a\|_2\|a\|_\infty$, $\|a\|_2=O(h^\sigma)$ and $\|a\|_\infty\le C(\|Dv_0\|_\infty+h)$ with the local supremum bound applied to $Dv_0$. Iterate through a fixed number $J>b_0/\sigma$ of enlargements, choosing all separations in advance. The initial bound on the largest square is $O(1)$ since $\|Dv_0\|_2=O(h^\sigma)$. The product of $J$ coefficients of $X$ is $o(R_0^{-1})$. This proves $X_P=O(R_0^{-1})$.
+
+For $j\ge3$, induction gives $\|D^jv_0\|_2\le C_j R_0^{1-j}(\log R_0)^{C_j}$. Apply the local second-difference estimate to $D^{j-2}v_0$. The product rule gives total order $j$, counting a factor $h$ as one order. At most one factor has order $j-1$. Put a highest-order field factor in $\ell^2$ and the others in supremum norm. For orders $1$ through $j-2$ these supremum bounds follow by the local Fourier inequality from the preceding $\ell^2$ estimates. Terms without field differences use boundedness and the square's area. The cutoff terms obey the same order estimate. This proves the induction, then \eqref{interior} by taking one more order. For $U$ the argument is simpler. Its equation replaces the quadratic term by $-\lambda U$ with $\lambda=O(h^2)$, while $\|U\|_\infty=O(1)$ and $\|DU\|_\infty=O(h)$ follow from \eqref{remainder}. Only interior differences are used.
+
+\lead{Agreement on a positive fraction.}
+Retain a sufficiently large fixed interior fraction in each square so that the newly discarded sites account for less than $\rho/8$ of the grid. Tile these interiors by $L$ by $L$ blocks, dropping $o(d^2)$ boundary sites. Subtract the mean $c$ of $e=\theta-\theta_0$ separately on each block. By the square Poincar\'e inequality (apply the telescoping one-dimensional bound along rows and then columns) and \eqref{replacebound},
+\[
+ h^2\sum_{\rm blocks}\sum_p |e(p)-c|^2
+ \le C h^{6+\nu}L^2=o(h^8L^4).
+\]
+Thus $|e-c|=o(h^4L^2)$ outside $o(d^2)$ sites by a vanishing threshold. Since $B h^{2+\nu}=o(h^4L^2)$, on a positive fraction of sites we have
+$|e^{\ii c}v_0-W|=o(h^4L^2)$.
+There is a block with a fraction at least $\rho/4$ of such sites and containing an interior site with $|T_p(U)|\ge c_\epsilon h^4$. Indeed, borders occupy a fraction $O(1/L)$. All blocks lacking a good interior center together contain only $O(d)$ sites since all their interior sites failed the torque bound.
+
+On this block put $w=\Im(e^{\ii c}v_0\bar U)$. Fix an integer $m$ with $m(b_0-\alpha)>4$. By \eqref{interior} and the product rule, the restriction of $w$ differs from a polynomial of total degree at most $m-1$ by
+\[
+ O_m(L^m R_0^{-m}(\log R_0)^{C_m})=o(h^4).
+\]
+For this discrete Taylor estimate, expand along one coordinate by the forward Newton formula through order $m-1$. In the coefficient of order $k$ expand along the other through order $m-1-k$. Repeated telescoping bounds each remainder by $C_m L^m$ times the maximum mixed difference of total order $m$.
+
+In the following bounds only stencils contained in the block are used. Scale the block to the unit square. The supremum norm of a polynomial of this fixed degree is bounded by a constant depending only on $m,\rho$ times its maximum on any $\rho/4$ fraction of grid points, for all large $L$. Otherwise a sequence normalized to supremum one would converge along a subsequence to a nonzero polynomial. Cover its compact zero set by finitely many open rectangles of total area below $\rho/8$. Uniform convergence and grid counting outside them contradict the assumed small values. Norm equivalence bounds all derivatives up to order two by the same type of constant times the supremum. It follows, in lattice steps, that
+\[
+ \|D^j w\|_\infty=o(h^4 L^{2-j}),\qquad j=0,1,2.
+\]
+The same estimates hold for the phase difference $\delta$ between $e^{\ii c}v_0$ and $W$. Indeed $\sin\delta=w/|U|$, and $|U|$ is bounded below on the rectangles. By \eqref{interior}, differences of $1/|U|$ of orders one and two are $o(L^{-1})$ and $o(L^{-2})$, by the mean value theorem and Taylor's formula. The branch of the inverse sine at zero applies throughout by one agreement and $o(1)$ neighboring variations. The product and chain estimates follow by first and second differences, with the quadratic first-difference term bounded by $o(h^8L^2)=o(h^4)$.
+
+At the selected interior site, the transported angles of $W$ are $O(h)$. The torque change is $\Delta\delta$ plus a remainder bounded by $C(h^2+\|D\delta\|_\infty^2)\|D\delta\|_\infty$, by the derivative of $\sin t-t$. Both parts are $o(h^4)$. But the replacement has zero torque there, contradicting the selected lower bound. This proves \eqref{density}.
+\end{proof}
+
+\begin{corollary}\label{sparsepower}
+For each $\mu>0$ there are $c_\mu,\eta>0$ such that, for sufficiently large odd $d$ and $K\le\eta d^2$,
+\[
+ A_d(v)-a_d\ge c_\mu(K+1)^{-2-\mu}.
+\]
+\end{corollary}
+\begin{proof}
+Suppose the ratio to $(K+1)^{-2-\mu}$ tends to zero along a sequence. By the first bound of Theorem~\ref{supportlaw} we may assume $K\to\infty$. Put $M=\lceil\sqrt{K+1}\rceil$. Choose a closed square of side $3M$ in lattice steps in the sector annulus of radii $L_*M,2L_*M$ used in the packing argument, with $L_*$ a sufficiently large fixed constant. Take $\eta$ small enough for the entire square to lie in that sector near the zero. A positive fraction of its sites agree exactly, and throughout it $|T_p(U)|\ge c_{L_*} M^{-4}$.
+
+The energy of $v$ in this square is $O(\log M)$. To see this, the original Hermite bond costs at lattice distance $j$ from the singularity are $O((1+j)^{-2})$ by the simple zero, \eqref{remainder}, bounded transported first differences of $U$ of order $h$ and the gluing rule. The largest $4K$ such costs sum to $O(\log(K+1))$ by shell counting, or by splitting at $j=M$. Only bonds incident to edits can change. Their new total is bounded above by their old total plus the excess over $a_d$, since the original energy is at least $a_d$. Unchanged bonds in the chosen square cost $O(1)$ in total.
+
+Now apply the local replacement and agreement argument with mesh parameter $s=1/M$ in place of $h$, and $\nu=2\mu$. The square contains order $s^{-2}$ sites, with no exceptional torque sites. The assumed excess is $o(s^{4+\nu})$ and bounds all simultaneous replacement gains there. For the local estimates divide $U$ by $Mh$. Its modulus is then bounded above and below by positive constants depending only on $L_*$, and its first differences are $O(s)$. Its equation is unchanged, with $\lambda=O(s^2)$ and transport bounds valid since $h\le s$. Thus all hypotheses used from \eqref{replacebound} onward hold on this square, including the negligible fraction of discarded large boxes by its energy bound. The contradiction proves the corollary.
+\end{proof}
+
+\lead{Finite checks.}
+The code \texttt{overlap.py} compares a tridiagonal ground-state computation with an independently reconstructed minimum. It sorts the phase ratios on the circle and counts the largest number lying in a chordal ball of radius $d^{-4}$, allowing any common rotation. The observed fractions for $d=33,129,513$ are approximately $.1258,.0337,.00882$. These diagnostics depend on floating-point accuracy. The theorem gives no rate for these fractions and makes no claim at fixed nonzero tolerance.

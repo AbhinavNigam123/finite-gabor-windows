@@ -1,0 +1,752 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.05in,textheight=8.90in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Abhinav Nigam},pdftitle={Optimal Finite Gabor Windows and the Additive Gap of the Hermite Construction}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt plus 0.5pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.1ex \@plus -.6ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -.5ex \@minus -.2ex}%
+  {1ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\newcommand{\lead}[1]{\par\smallskip\noindent\emph{#1}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\calA}{\mathcal A}
+
+\begin{document}
+\begingroup
+\centering
+{\LARGE Optimal Finite Gabor Windows and the\\[3pt]
+Additive Gap of the Hermite Construction\par}
+\vspace{11pt}
+{\large Abhinav Nigam\par}
+\vspace{3pt}
+{\small \href{mailto:abhinav.nigam.902@gmail.com}{abhinav.nigam.902@gmail.com}%
+\enspace\textperiodcentered\enspace
+\href{mailto:anigam3@ncsu.edu}{anigam3@ncsu.edu}\par}
+\vspace{5pt}
+{\small December 26, 2026\par}
+\vspace{14pt}
+\begin{minipage}{.895\linewidth}
+\small
+{\centering\textsc{Abstract}\par}
+\vspace{4pt}
+\noindent
+Lammers and Stampe conjectured that the Zak-normalized ground state of a finite harmonic oscillator minimizes the difference energy of an orthonormal Gabor generator. In dimension $d^2$ with $d$ odd, we prove that the ground state's Zak transform never vanishes and that the proposed generator is stationary only for $d=1,3$. We give an elementary counterexample in dimension $25$ and an independent proof in Lean that the generator is not a local minimum. For every odd side, a strictly convex flow problem determines the unique minimizer up to phase. For even $d\ge4$ there are four minimizing phase classes. Ten small even cases use finite certificates. In the squared-edge normalization the Hermite excess converges along odd sides to a constant between $0.06291980688$ and $0.06291980691$. We relate the constant term of the minimum to a square-lattice vortex energy for both parities. Although the ratio of Hermite energy to minimum energy tends to one, the fraction of Zak phases that must change to attain the minimum also tends to one, even after a common rotation.
+\end{minipage}\par
+\endgroup
+\section{The Minimization Problem}
+For $N=d^2$ use Euclidean norms and indices in $\Z/N\Z$. Write
+\[
+\begin{gathered}
+(Tf)_j=f_{j+1},\quad (Mf)_j=e^{2\pi\ii j/N}f_j,\quad D=I-T,\\
+(Ff)_k=N^{-1/2}\sum_j e^{2\pi\ii jk/N}f_j.
+\end{gathered}
+\]
+A window is admissible if its translates and modulates $T^{kd}M^{\ell d}f$, $0\le k,\ell<d$, form an orthonormal basis. We minimize
+\[
+ A_d(f)=d^2\bigl(\|Df\|_2^2+\|DFf\|_2^2\bigr).
+\]
+The scalar $d^2$ leaves the minimizers unchanged. We use the unitary interpretation of Lammers and Stampe \cite[Conjecture V.2(2)]{LS} made explicit by Park \cite[Sec.~1]{Park}. This convention matters because the Fourier normalization in some renderings of \cite{LS} is ambiguous. We do not treat the separate growth assertion V.2(1). Finite Balian--Low bounds are developed in \cite{NO}. The precise optimizer question is also noted in \cite[Sec.~6]{NP}.
+
+Let $g$ be the positive ground vector of $G=D^*D+F^*D^*DF$. Set
+\[
+\begin{gathered}
+ Z_f(m,n)=\sum_{b=0}^{d-1} f(m+bd)e^{-2\pi\ii bn/d},\\
+ v(m,n)=\sqrt d\, Z_f(m,n).
+\end{gathered}
+\]
+Write $a_d=\min A_d$. The proposed window $f_d$ has $v=Z_g/|Z_g|$ wherever defined. Park proves $A_d(f_d)/\min A_d\to1$ through odd sides. His bound $A_d(f_d)-a_d=O(\log\log d)$ leaves open even the boundedness of the excess \cite[p.~2]{Park}. We determine when exact optimality fails, classify the minimizers and evaluate the limiting excess.
+
+\begin{theorem}\label{main}
+For odd $d$, $Z_g$ never vanishes. The candidate $f_d$ is a global minimizer, unique modulo constant phase, for $d=1,3$. For all odd $d\ge5$ it is nonstationary even within the real Fourier-fixed windows. In dimension 25 the corrected window of Theorem~\ref{even} is the unique minimizer up to phase among all admissible windows.
+\end{theorem}
+
+The elementary proof in Sections~\ref{phasearray} and~\ref{hand} and the dimension-25 optimality argument in Section~\ref{station} require no numerical eigenvectors. Figure~\ref{fig:edit} distinguishes three improvements over the Hermite proposal. The formal proof in Section~\ref{formal} establishes the first of them.
+
+Section~\ref{global} classifies all phase classes. There is one for odd $d$, a circle for $d=2$, and four for every even $d\ge4$. Section~\ref{gaplimit} determines the constant $C$ in
+\[
+ a_d=2\pi\log d+C+o(1),
+ \qquad C\simeq-0.1185813222 .
+\]
+For odd sides the corresponding constant for $A_d(f_d)$ is $C+\Gamma$, where $\Gamma$ is the limiting excess. Theorem~\ref{renorm} relates both constants to the energy of a single square-lattice vortex. Proposition~\ref{response} resolves the additional cost of the two periods on even grids. Section~\ref{uniform} gives a single explicit descent for every odd side $d\ge5$.
+
+\begin{figure}[htbp]
+\centering\resizebox{\linewidth}{!}{\input{pivot.tex}}
+\caption{Dimension 25. (a) Each segment points toward its marked endpoint at the phase of the corresponding Zak entry. The circle locates the one-site edit at $(1,2)$. (b) The reductions are relative to the same Hermite window. The short mark on the first bar indicates the strict lower bound from Lean. The first bar and the phase directions use the direct Fourier calculation in \texttt{dense.py}. The other bars use the intervals in Table~\ref{values}.}
+\label{fig:edit}
+\end{figure}
+
+\section{The Phase Array and Nonvanishing}\label{phasearray}
+The map $f\mapsto Z_f/\sqrt d$ is unitary by one-dimensional Parseval on each residue class. The shifts $T^{kd}M^{\ell d}$ become multiplication by all characters of the $d$ by $d$ cell. Fourier inversion of the squared moduli therefore gives admissibility exactly when $|v|=1$ everywhere. In this case
+\[
+ f(m+bd)=d^{-3/2}\sum_{n=0}^{d-1}v(m,n)e^{2\pi\ii bn/d}.
+\]
+Write $\omega=2\pi/d^2$ and extend $v$ by
+$v(m+d,n)=e^{2\pi\ii n/d}v(m,n)$ and $v(m,n+d)=v(m,n)$. Parseval and direct summation give
+\begin{align}
+ A_d(v)&=\sum_{m,n=0}^{d-1}\bigl(|v(m+1,n)-v(m,n)|^2\notag\\
+ &\quad+|v(m,n+1)-e^{\ii\omega m}v(m,n)|^2\bigr),\label{energy}\\
+ Z_{Ff}(m,n)&=e^{\ii\omega mn}Z_f(n,-m),\notag\\
+ Z_{\bar f}(m,n)&=\overline{Z_f(m,-n)}.\label{sym}
+\end{align}
+Indeed $F^*D^*DF$ is multiplication by $4\sin^2(\pi j/N)$ and the corresponding Zak difference is the second term of \eqref{energy}. This is also the twisted difference representation in \cite{Park}. The operator $G$ commutes with $F$ and reflection. Its ground eigenvalue $\lambda$ is simple with positive eigenvector by Perron--Frobenius applied to a large scalar minus $G$. Consequently $g$ is even and $Fg=g$, with the phase fixed at zero. Pointwise phase normalization respects \eqref{sym}.
+
+\begin{lemma}\label{nv}
+For odd $d\ge3$ and $1\le m,n\le h=(d-1)/2$, $\Im Z_g(m,n)>0$. All entries are nonzero.
+\end{lemma}
+\begin{proof}
+Put $J=(d^2-1)/2$. The trial $u_j=(1-|j|/d)_+$ in centered coordinates has squared norm $(2d^2+1)/(3d)$, squared difference norm $2/d$, and second moment $(d^4-1)/(15d)$. The Rayleigh quotient with $\sin^2 x\le x^2$ gives
+$0<d^2\lambda<3+2\pi^2/5<7$.
+The recurrence is
+\[
+ (4-2\cos(2\pi j/N))g_j-g_{j-1}-g_{j+1}=\lambda g_j.
+\]
+For $s_j=g_j-g_{j+1}$ and $c_j=4\sin^2(\pi j/d^2)-\lambda$,
+$s_0=\lambda g_0/2$, $s_J=0$ and $s_{j-1}-s_j=c_jg_j$.
+As $c_j$ increases, the slopes first weakly increase and then decrease to zero, so $s_j>0$ for $0\le j<J$. For $d/2\le j\le J$ the potential is at least $9/d^2$, by the chord of sine on $[0,\pi/6]$. The slopes there decrease.
+
+For $j\ge d/2$ and $j+d\le J$,
+\[
+\begin{gathered}
+s_j-s_{j+d}=\sum_{k=1}^d c_{j+k}g_{j+k}\\
+ \ge s_{j+d}\int_0^1[16(1/2+x)^2-7]_+(1-x)\,\dd x\\
+ \ge \tfrac52s_{j+d}.
+\end{gathered}
+\]
+Indeed $g_{j+k}\ge(d+1-k)s_{j+d}$ by telescoping. The chord on $[0,\pi/2]$ gives $d^2 c_{j+k}\ge[16(1/2+k/d)^2-7]_+$. On each mesh interval the right endpoint of the first factor and left endpoint of the second give an upper bound on the integrand. Dropping the positive part gives the last inequality.
+
+For $\theta=2\pi n/d$, pairing opposite indices yields
+\[
+ \Im Z_g(m,n)=\sum_{\ell=1}^h D_\ell\sin(\ell\theta),\qquad
+ D_\ell=g_{\ell d-m}-g_{\ell d+m}.
+\]
+Each $D_\ell$ is a sum of $2m$ positive slopes between indices $d-h$ and $J-1$. The comparison just proved implies $D_{\ell+1}\le(2/7)D_\ell$ whenever both occur. As $|\sin(\ell\theta)|\le\ell\sin\theta$ for $0<\theta<\pi$, the sum is at least
+$D_1\sin\theta(1-\sum_{\ell\ge2}\ell(2/7)^{\ell-1})=D_1\sin\theta/25$.
+At $n=0$ use positivity, at $m=0$ use Fourier symmetry, and elsewhere use evenness and reality.
+\end{proof}
+On the centered diagonal it follows that $v(m,m)=e^{\ii\pi m^2/d^2}$ for $0\le m\le h$. Equation \eqref{sym} fixes its square and the lemma fixes its sign.
+
+\section{An Explicit Counterexample in Dimension 25}\label{hand}
+Put $\alpha=\pi/25$ and $v(1,2)=e^{\ii t}$. Let $r_j=g_j/g_{j-1}$ and $a_j=4-2\cos(2\pi j/25)$. Then $r_j=(a_j-\lambda-r_{j+1})^{-1}$. From $\lambda<.28$ and $r_8\le1$ the following inequalities follow successively from left to right.
+\[
+\begin{array}{c|rrrrrr}
+j&7&6&5&4&3&2\\ \hline
+a_j>&4.37&3.87&3.38&2.92&2.54&2.24\\
+r_j<&.33&.31&.36&.44&.55&.71
+\end{array}
+\]
+The first numerical row can be checked with $3.14159<\pi<3.14160$ and the degree-12 cosine series with Taylor remainder. Hence $g_4/g_1<.172$ and $g_6/g_4<.112$. Now
+\[
+ Z_g(1,2)=g_1+g_4e^{4\pi\ii/5}+g_6e^{-4\pi\ii/5}
+                   +g_9e^{8\pi\ii/5}+g_{11}e^{-8\pi\ii/5}.
+\]
+The last pair contributes positive real and nonpositive imaginary part. The real part of the sum is positive. By Lemma~\ref{nv},
+\[
+ 0<t\le\tan t<\frac{.59\cdot .172}{1-.81\cdot1.112\cdot .172}<.121 .
+\]
+Keep the axes and diagonals fixed. Increase $t$ on the rotation orbit of $(1,2)$ and decrease the phases on the reflected orbit by the same amount. These disjoint orbits each contain four sites. By \eqref{sym} the new window stays real and Fourier-fixed. Its energy derivative with respect to $t$ is $-16T(t)$, where
+\begin{equation}\label{tor5}
+ T(t)=-\sin t+\sin(4\alpha-t)+\sin(3\alpha-t)-\sin(2t+2\alpha).
+\end{equation}
+Indeed each term is the imaginary part of a transported neighbor times the conjugate phase at $(1,2)$. That site contributes $-2T$ and the eight variations agree by symmetry. All cosine factors in $-T'$ are positive on $[0,.13]$. Direct sine bounds through degree seven with remainder give $T(.121)>.031$ and $T(.13)<-.010$. Increasing the phase strictly lowers the energy. This disproves the minimization assertion.
+
+\subsection{An Independent Formal Counterexample}\label{formal}
+A second proof, formalized in Lean~4, works in the full space of complex windows. The theorem named \texttt{Gabor.\allowbreak counterexample25} has no mathematical hypotheses. It constructs a positive unit ground state, proves the sharp Rayleigh inequality for all complex signals and treats every positive unit state attaining the minimum. The construction uses backward shooting, the intermediate value theorem, a ground-state identity on the cycle, and rational enclosures obtained by angle doubling. No approximated eigenvector is imported.
+
+For each such state all 25 Zak entries are nonzero. Multiply the normalized phase at $(1,2)$ by $(9999+200\ii)/10001$, keeping every other site unchanged. In the notation of \eqref{energy}, the resulting generator $w$ obeys
+\[
+ A_5(w)+3/1000 < A_5(f_5).
+\]
+The formal proof verifies the Gram identities and spanning for both bases and compares their costs using the cyclic unitary Fourier transform. Its transform \texttt{zak25} equals $\sqrt5$ times Park's Zak transform evaluated at $(-n,m)$, so the edited site has coordinates $(3,1)$ there. The two orders of the lattice shifts agree because $e^{2\pi\ii(5k)(5\ell)/25}=1$. The corollary \texttt{not\_exactOptimality25} negates the exact minimum claim. The proof supplies the one-site edit as its witness. The real Fourier-fixed variation above, classification and asymptotic results use separate proofs.
+
+The formalization also gives a family of improvements in every neighborhood of $f_5$. For $\varepsilon>0$ set $t=\min\{\varepsilon,1/50\}$ and replace the multiplier by $(1-t^2+2\ii t)/(1+t^2)$. The resulting generator $w_t$ satisfies
+\[
+  0<\|w_t-f_5\|_2^2=\frac{4t^2}{25(1+t^2)}<\varepsilon^2,\qquad
+  A_5(f_5)-A_5(w_t)>\frac{3t}{20}.
+\]
+Indeed the four incident links give a decrease $4t(J-tP)/(1+t^2)$, where $P+\ii J$ is the sum of the transported neighbor phases multiplied by the conjugate center phase. Rational bounds give $J\ge .11439$ and $P\le3.84276$. Parseval gives the distance formula. The theorem \texttt{Gabor.no\_local\_minimum25} verifies the strict inequalities for every positive unit ground vector. Here $t$ is a rational parametrization variable, distinct from the phase angle in the preceding argument.
+
+\section{Stationarity and the Corrected Solution}\label{station}
+Write $A$ for the magnetic adjacency matrix. Its entries are $A_{(m,n),(m+1,n)}=1$ off the seam and $e^{2\pi\ii n/d}$ on the seam $m=d-1$. Set $A_{(m,n),(m,n+1)}=e^{-\ii\omega m}$, with adjoints on reversed edges. Thus $A_d(v)=4d^2-v^*Av$ on the phase torus for $d\ge3$. For a stationary phase array $w$ put
+\[
+ B=\diag(\bar w) A\diag(w),\qquad H=\diag(B\mathbf 1)-B .
+\]
+Stationarity means the row sums of $B$ are real. Entrywise multiplication by a unimodular array $x$ changes the energy by exactly $x^*Hx$. If $w$ is Fourier-fixed then $B$ commutes with the coordinate quarter-turn by \eqref{sym} and invariance of the energy.
+
+\subsection{Side Three}
+The singleton is immediate. For $d=3$ put $\rho=\pi/9$. The rows of the proposed phase array are
+$(1,1,1)$, $(1,e^{\ii\rho},e^{-\ii\rho})$ and $(1,e^{5\ii\rho},e^{-5\ii\rho})$.
+Order the sites as $o=(0,0)$, $a_j=(1,0),(0,1),(2,0),(0,2)$ and $c_j=(1,1),(2,1),(2,2),(1,2)$ in cyclic order, starting at $j=0$. Direct substitution gives
+\[
+\begin{gathered}
+ B_{o,a_j}=B_{a_j,a_{j+2}}=1,\quad B_{a_j,c_j}=e^{-\ii\rho},\\
+ B_{a_j,c_{j-1}}=e^{\ii\rho},\quad B_{c_j,c_{j+1}}=e^{4\ii\rho}
+\end{gathered}
+\]
+and adjoints. Row sums are real. In the rotation-invariant sector the quadratic form is
+$4|x_o-x_a|^2+8\cos\rho\,|x_a-x_c|^2$.
+In the three modes $e^{\ii kj}$, $k=\pi/2,\pi,-\pi/2$, the two diagonal entries and the squared off-diagonal modulus after division by four are
+\[
+\begin{gathered}
+2+2\cos\rho-\cos(2k),\\
+ 2\cos\rho+2\cos4\rho-2\cos(4\rho+k),\\
+ 2+2\cos(2\rho-k).
+\end{gathered}
+\]
+For the first two modes the diagonals exceed $2.86,2.2$ and their product exceeds four. For the last they exceed $4.86,.2$ and the squared modulus is below $.8$. Thus $H\ge0$ with only constants in its kernel. In particular the earlier dimension-nine result of \cite[Sec.~VI]{LS} extends to the unrestricted class.
+
+
+\subsection{The Unrestricted Optimum at Side Five}
+\begin{theorem}\label{even}
+Let $t_*$ be the unique root of \eqref{tor5} in $(.121,.13)$. Replacing $t$ by $t_*$ in Section~\ref{hand} gives an admissible window $w$ satisfying, for every admissible $f$,
+\[
+ A_5(f)-A_5(w)\ \ge\ \frac1{4000}\min_{|\xi|=1}\|f-\xi w\|_2^2 .
+\]
+In particular the minimizer is unique modulo a constant phase.
+\end{theorem}
+
+\begin{proof}
+We first locate the phase defect, then compare link angles while allowing the defect to be at any cell. This avoids imposing a symmetry on the competitor. For a phase array $v$ assign to the horizontal and vertical edges the principal arguments of
+\[
+ v(m+1,n)/v(m,n),\qquad e^{-\ii\omega m}v(m,n+1)/v(m,n),
+\]
+respectively, with $\omega=2\pi/25$. Use the exact negatives on reversed edges even at a tie. Each edge angle $z$ contributes $2(1-\cos z)$. The counterclockwise sum on a cell equals $-\omega+2\pi k$, $k\in\Z$. The sum of all $k$ is one because all interior terms cancel on the torus.
+
+\emph{The candidate.} Substitution in \eqref{tor5} gives $.127<t_*<.128$. Put
+\[
+ a=12\alpha,\quad g=4\alpha-t_*,\quad c=2t_*+2\alpha,\quad U=1.634 .
+\]
+Here $g$ denotes an angle only within this proof. The axes of the array equal one, and on the positive quadrant the four phases at $(1,1),(1,2),(2,1),(2,2)$ are $\alpha,t_*,g,4\alpha$. Reflection, conjugation and the seam rule supply all other entries. Direct substitution gives the following absolute link angles and multiplicities:
+\[
+ \begin{array}{c|rrrrrrr}
+ |z|&0&\alpha&t_*&3\alpha-t_*&g&c&a\\\hline
+ \#&10&8&8&8&8&4&4
+ \end{array}
+\]
+Consequently $A_5(w)<11$. The four edges of the cell with lower left corner $(2,2)$ have angle $a$ in counterclockwise orientation. They enclose its only defect. For each such edge, the other three edges of the adjacent exterior cell, traversed as a path between the same endpoints, have angles $g,c,g$ in order, with $2g+c=a-\omega$. For the bottom edge the path runs through $(2,1),(3,1)$, and the others follow by rotation. The four paths are edge-disjoint. In particular
+\[
+ .37\le g<.376,\qquad .37\le c<.508,\qquad \pi-a<U .
+\]
+The candidate is stationary. At axes and diagonals the imaginary neighbor sum vanishes by reflection and rotation. On the remaining two orbits it is $\pm T(t_*)=0$. Equivalently the edge field $\sin z$ has zero divergence. Its mean in each direction is zero by quarter-turn symmetry. Explicitly, for the two candidate angle fields $z_1,z_2$, \eqref{sym} gives $z_1(m,n)=-z_2(n,-m-1)$ and $z_2(m,n)=z_1(n,-m)$.
+
+\emph{Only one defect needs consideration.} Let $K$ be the sum of all positive $k$ for the competitor. Sum over the cells with positive $k$. At most $4K$ boundary edges survive with signed sum at least $(2\pi-\omega)K$. On $[-\pi,\pi]$ one has $1-\cos x\ge.7|x|-.27$, by checking the endpoints and $\arcsin(.7)$. Therefore
+\[
+ A_5(f)\ \ge\ 2K[.7(2\pi-\omega)-1.08].
+\]
+If $K\ge2$ this exceeds 12 and proves the result since the squared distance is at most two. Otherwise the total charge forces exactly one unit defect.
+
+Translate the candidate \emph{angle field} so that the defects coincide. It need not be a phase array's link field after translation. The difference $y$ between the competitor's real link angles and this field has zero curl on every cell. It is a periodic gradient plus two constants: subtract the two periods divided by five, then integrate along paths. Summation by parts and the zero mean just proved give $\sum y\sin z=0$. The energy difference is exactly the sum of
+\[
+\begin{gathered}
+R(z,y)=2\bigl(\cos z-\cos(z+y)-y\sin z\bigr)\\
+       =2y^2\int_0^1(1-s)\cos(z+sy)\,\dd s .
+\end{gathered}
+\]
+Here $|z+y|\le\pi$. We may reverse an edge and both signs without changing $R$. Every ordinary (noncentral) edge satisfies
+\begin{equation}\label{ordinary}
+ R(z,y)\ge .17 y^2 .
+\end{equation}
+Indeed $|z+sy|\le(1-s).508+s\pi$ and the integral lower bound is
+$R(.508,\pi-.508)/(\pi-.508)^2>.17$.
+
+\emph{The three-edge estimate.} Orient each central edge counterclockwise. Its deviation $\delta$ equals the sum of deviations on its exterior path by zero curl. We claim that the three path remainders have sum at least
+\begin{equation}\label{path}
+ .267\,\delta^2\quad(0\le\delta\le\pi-a),\qquad
+ .29\,\delta^2\quad(-U\le\delta\le0).
+\end{equation}
+For positive $\delta=x$, if any positive deviation exceeds $\pi-2z$, its remainder is at least $R(z,\pi-z)>1$, sufficient by \eqref{ordinary}. Otherwise discard negative deviations and shrink positive ones to sum to $x$. This cannot increase cost since $R$ is increasing on $[0,\pi-2z]$. Write the shortened deviations $p_i x$, $\sum p_i=1$. By the integral formula, $R(z,p_i x)/x^2$ decreases as $x$ increases to $U$ or $z$ increases to its bound $.376$ or $.508$. For $0\le v\le U$ we have
+\[
+ R(.376,v)\ge .82v-.200,\qquad R(.508,v)\ge .82v-.225 .
+\]
+For verification subtract $.82v$. The function is convex up to $\pi/2-z$ and concave thereafter. The first critical points lie in $(.514,.515)$ and $(.602,.605)$, respectively, by the derivative $2(\sin(z+v)-\sin z)-.82$. At the midpoints the tangent lines on those intervals give minima above $-.199$ and $-.223$. The endpoints at $U$ give values above $.17$ and $-.101$. Thus the sum divided by $x^2$ is at least $(.82U-.625)/U^2>.267$.
+
+For negative $\delta=-x$, discard positive deviations and shrink the remaining magnitudes to sum to $x$. This is valid since $R(z,-v)$ increases for $0\le v\le \pi+z$ when $0<z<\pi/2$. For $0\le v\le U$,
+\[
+\begin{gathered}
+R(z,-v)\ge v^2 Q(z,v),\\
+ Q(z,v)=\cos z(1-v^2/12)+\sin z(v/3-v^3/60)
+\end{gathered}
+\]
+by the alternating series. On $[.37,.508]\times[0,U]$ the function $Q$ is concave separately, and the four corner values exceed $.87$. Cauchy--Schwarz gives the second inequality of \eqref{path}.
+
+\emph{Balancing the four central deviations.} The ratio $R(a,x)/x^2$ decreases for $0<x\le\pi-a$ by the integral formula. It exceeds $-.426$ throughout and $-.37$ for $x\le1.4$, by evaluating the two right endpoints. On the negative side $Q(a,v)\ge.062+.278v$ for $0\le v\le U$, by concavity and the endpoints. For $U<v\le\pi+a$, the core alone gives $R(a,-v)>.352v^2$. Indeed use $2\sin a\,(v-1)$ up to $\pi$ and $2v\sin a$ thereafter. All decimal inequalities in the proof admit Taylor checks, also recorded in the supplement.
+
+Reserve $.002$ of the remainder on every ordinary edge, meaning a fraction $1/500$ of that remainder. This covers $.00034\sum_{\rm ordinary} y^2$ by \eqref{ordinary}. Combining each central edge with the unreserved part of its path gives the following lower bounds:
+\[
+\begin{gathered}
+\delta=x>0:\quad (.266466-.426)x^2\\
+ \text{(replace $.426$ by $.37$ for $x\le1.4$)},\\
+ \delta=-v<0:\quad .35142v^2+.278v^3\,\mathbf1_{\{v\le U\}} .
+\end{gathered}
+\]
+The four $\delta$ sum to zero. If at least two are positive, their sum $P$ is balanced by at most two negatives. The total is at least
+$(.35142/2+.266466-.426)P^2>.016P^2$.
+If only one is positive, it equals $x\le\pi-a<U$. At most three negative magnitudes sum to $x$. Jensen gives an additional $.35142x^2/3+.278x^3/9$. For $x\le1.4$ use the better positive bound, and for $x>1.4$ use
+$.35142/3+.278(1.4)/9+.266466-.426>.00084$.
+In either case $\sum_{\rm central}\delta^2\le2P^2$ with $P=x$ in the last case. Including the case of four zeros proves
+\begin{equation}\label{stable}
+ A_5(f)-A_5(w)\ge .00034\sum_{\rm all\ edges} y^2 .
+\end{equation}
+
+\emph{Periods and stability.} Horizontal row sums and vertical column sums of link angles are congruent to $2\pi n/5$ and $-2\pi m/5$ modulo $2\pi$. A nonidentity translation changes at least one family of periods by at least $2\pi/5$ modulo $2\pi$. Summing Cauchy--Schwarz over its five loops gives $\sum y^2\ge(2\pi/5)^2$. This suffices since the squared phase-optimized distance is at most two.
+
+If no translation was needed, let $x$ be the phase ratio and $\mu$ its mean. The ordinary torus spectral gap follows by Fourier diagonalization. Hence
+\[
+\begin{gathered}
+ \sum y^2\ge\sum_{j\sim k}|x_j-x_k|^2\\
+ \ge4\sin^2(\pi/5)\sum_j |x_j-\mu|^2\\
+ \ge 50\sin^2(\pi/5)\min_{|\xi|=1}\|f-\xi w\|_2^2 .
+\end{gathered}
+\]
+Here each edge occurs once, $\sum|x_j-\mu|^2=25(1-|\mu|^2)$, and the last squared distance is $2(1-|\mu|)$ by unitarity. Combining with \eqref{stable} completes the proof.
+\end{proof}
+\begin{table}[htbp]
+\caption{Certified intervals for the scaled energy in dimension 25.}
+\label{values}
+\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Generator & Interval for $A_5$\\ \midrule
+Hermite proposal & $[10.40570833510629,10.40570833510630]$\\
+Eight-site edit & $[10.36715732543314,10.36715732543315]$\\
+Minimum & $[10.36563453587992,10.36563453587993]$\\ \bottomrule
+\end{tabular}
+
+\end{table}
+
+
+\section{Global Classification in Square Dimensions}\label{global}
+For odd sides the nonconvex cosine problem admits a strictly convex formulation on the dual torus. We first analyze the case of free periods. For even sides the remaining period constraints change both the minimum and the number of minimizing phase classes.
+
+Let $C$ denote counterclockwise circulation on square faces and identify a primal edge with the dual edge directed out of the face on its left. Then $C$ is divergence on the dual graph. Take principal horizontal and vertical angles as in Theorem~\ref{even}, with exact negatives on reverse edges. For any admissible array,
+\[
+ Cz=2\pi(k-d^{-2}\mathbf1),\qquad k\in\Z^{d^2},\quad\sum k=1.
+\]
+The two period requirements are
+\begin{equation}\label{period}
+\begin{gathered}
+H_n=\sum_m z_1(m,n)\equiv2\pi n/d\pmod{2\pi},\\
+ V_m=\sum_n z_2(m,n)\equiv-2\pi m/d\pmod{2\pi}.
+\end{gathered}
+\end{equation}
+Together with circulation they are sufficient by path integration of the links after restoring the connection. Write $F(t)=2(1-\cos t)$. Take the strictly convex even function $F_c$ equal to $F$ on $[-\pi/2,\pi/2]$ and to $2+2u+u^2$, $u=|t|-\pi/2$, outside.
+
+\begin{theorem}\label{allodd}
+For every odd $d\ge7$ set $b=((d-1)/2,(d-1)/2)$ in lower-left face coordinates. Solve
+\begin{equation}\label{dualmin}
+ \min_{z\ {\rm real}}\sum_e F_c(z_e)
+ \quad\text{subject to}\quad Cz=2\pi(\mathbf1_b-d^{-2}\mathbf1).
+\end{equation}
+The unique solution obeys \eqref{period}, lies strictly inside the cosine branch, and reconstructs the unique unrestricted minimizer up to phase. The minimum equals $a_d=\min A_d$. The explicit fields in Section~\ref{station} give the same construction at sides three and five.
+\end{theorem}
+
+\subsection{A Reduction by Cuts}
+\begin{lemma}\label{cut}
+On a finite connected graph let $m$ be a positive probability vector, $k$ integral of sum one and $X$ a real flow of divergence $k-m$. There exist a vertex $b'$ and a flow $Y$ of divergence $\mathbf1_{b'}-m$ with $|Y_e|\le |X_e|$ on every edge.
+\end{lemma}
+\begin{proof}
+Write $c(S)=\sum_{\partial S}|X_e|$. Call $S$ bad if $c(S)+m(S)<1$. Since $c(S)\ge|k(S)-m(S)|$, every bad set has $k(S)=0$. All intersections of nonempty families of bad sets have charge zero as well. Otherwise take a smallest violating family of size $r$. For $r=2$, intersection and union have opposite nonzero charges. Submodularity of cut capacity implies
+\[
+ c(S)+c(T)\ge c(S\cap T)+c(S\cup T)\ge2-m(S)-m(T),
+\]
+a contradiction. For $r\ge3$ form the membership classes indexed by nonempty $J\subseteq\{1,\ldots,r\}$, including a vertex precisely when it belongs to exactly the sets in $J$. Inclusion--exclusion gives class charge $(-1)^{r-|J|}$ times the full intersection charge. Thus all $2^r-1$ classes have absolute charge at least one. An edge separating classes crosses at least one original cut and occurs in at most two class boundaries. For $U$ the union,
+\[
+ 2\sum_i c(S_i)\ge2^r-1-m(U)\ge 2r-2\sum_i m(S_i).
+\]
+This contradicts badness. Inclusion--exclusion now gives zero charge on the union of all bad sets. Choose $b'$ outside it. Every cut containing $b'$ has capacity at least $1-m(S)$. The max-flow min-cut theorem \cite{FF}, with a terminal receiving capacities $m_i$ and both edge directions allowed, supplies $Y$ after cancellation of opposite flows.
+\end{proof}
+Apply this to angles divided by $2\pi$. Monotonicity of $F$ in magnitude on the principal interval reduces the lower bound to one defect with no period constraint. Translations preserve this relaxed problem.
+
+\subsection{Size of the Convex Solution}
+Translate the defect to the origin of dual coordinates. A feasible flow exists by connectivity. Coercivity and strict convexity give a unique solution, invariant under the symmetries of the square acting on dual flows. The optimality equations give a potential $P$ with $F_c'(z_{ij})/2=P_i-P_j$ on directed dual edges. Write $e_{ij}$ for flow from $(i,j)$ to $(i+1,j)$, so vertical flow is $e_{ji}$. Let $w=2\pi/d^2$. The four edges leaving the origin have magnitude $a=\pi/2-w/4$.
+
+In the half strip $0\le i<\lfloor d/2\rfloor$, $e_{ij}\ge0$ and the largest value occurs at the origin. Indeed $V_{ij}=P_{ij}-P_{i+1,j}$ satisfies a weighted discrete Laplace equation away from the origin in this strip, by subtracting the two divergence equations. The coefficients are positive divided differences of the inverse of $F_c'/2$ (choose any positive coefficient for a zero difference). At $i=-1$ the reflected value is $-V_{0j}$. At the far side it is zero for odd $d$, and the negative of the preceding value for even $d$. The maximum principle proves the assertions and bounds all remaining magnitudes by $\max(e_{01},e_{10})$. Hence $F_c'/2=\sin$ on the solution.
+
+For $d\ge9$ the following local estimates suffice:
+\begin{equation}\label{local}
+ g=e_{01}<.45,\qquad c=e_{10}<.76,\qquad q=e_{20}<.47.
+\end{equation}
+Define $m=e_{11},p=e_{02},r=e_{21},s=e_{12},t=e_{03},u=e_{13},v=e_{31}$. Divergence and potential differences give
+\begin{align*}
+ 2g+c&=a-w,\quad m=g-w/2,\quad q=c-w-2p,\\
+ r+s&=(a-q)/2-5w/2,\quad e_{22}=s-w/2,\\
+ e_{30}&=q-w-2t,\quad v=r+t-u-w,\\
+ e_{32}&\le e_{22}+u-w,\\
+ \sin p&=\sin g+\sin m-\sin c,\\
+ \sin r&=\sin q+\sin t-\sin p,\\
+ \sin u&=\sin s+\sin e_{22}-\sin r,\\
+ \sin v&\le\sin u+\sin e_{32},\quad
+ \sin e_{30}\le\sin t+\sin v .
+\end{align*}
+For example the first sine identity compares paths from $(0,1)$ to $(1,2)$, using reflection across the diagonal. The inequalities discard nonnegative outward flows or potential drops.
+
+If $q\ge.47$, then $p<.135$, since otherwise $c\ge.74$ and $\sin p+\sin c\le2\sin((\pi/2-.74)/2)<\sin(.135)+\sin(.74)$. Thus $\sin r>.318+\sin t$, $r>.323+t$ and $s<.2274-t-2.5w$. Here $\sin(r-t)\ge\sin r-\sin t$. Consequently
+\[
+\begin{gathered}
+0\le\sin u\le2\sin(.2274-t-2.5w)-.318-\sin t,\\
+ u<.134-2.9t-4.8w ,
+\end{gathered}
+\]
+using $\cos(.2274)>.974$ and $(\arcsin)' \ge1$. Hence
+\[
+\begin{gathered}
+.4528-w-3t<\sin e_{30}-\sin t\\
+ \le\sin v\le2u+s<.4954-6.8t-12.1w .
+\end{gathered}
+\]
+This forces $t<.0113$. But $r+s<.5504$ and $\sin r\le2\sin s$ imply $r<.375$, so $v<.3863-w$, a contradiction.
+
+If $c\ge.76$, then $g<.4054-.625w$ and $\sin p<\sin(.101)-1.59w$. Thus $p<.101-1.59w$, forcing $q>.558$. If $g\ge.45$, then $c<.671-w$ and $\sin p\ge2\sin(.45)-\sin(.671)+(\cos(.671)-.5)w>.248$. Hence $p>.25$ and $q<.171$. As $t\le q/2$, we obtain $r<.009$, $s>.691-1.5w$ and $e_{22}>.535$ since $w<.078$. This gives $\sin u>1$. These contradictions prove \eqref{local}. At side seven one can instead use Appendix~\ref{fortynine}. Its field has the required symmetries, zero sine divergence on primal vertices, zero mean and magnitudes below $\pi/2$, so it solves \eqref{dualmin} by the optimality equations.
+
+\subsection{A Comparison Without Convexifying the Competitor}
+For a principal competitor with the same single defect put $y=z'-z$. It has $Cy=0$. Because $\sin z=C^\top P$, the energy difference equals $\sum R(z_e,y_e)$ as in Section~\ref{station}. A central edge is oriented around the defect. Its deviation $\delta_i$ equals $s_i+v_i+t_i$ on its three-edge outer detour, whose base values are $g,c,g$. The middle edge has a further three-edge detour with base values $p,q,p$, each at most $.47$ since $p=(c-w-q)/2<.38$. At each corner two further edges have deviations summing to $t_{i-1}+s_i$ by zero curl and magnitudes of base angles $m<.45$. These four groups of nine edges each (one central, three first, three second and two corner) are disjoint. See Fig.~\ref{network}. Subscripts here are cyclic and independent of the local variables above.
+
+\begin{figure}[htbp]
+\centering\input{network.tex}
+\caption{Local comparisons on the primal grid. The four thick edges enclose the defect. Each bypass of a central edge uses three edges. A further bypass replaces its middle edge. The two thin edges at each outside corner link adjacent bypasses. The drawing on the right isolates one side, with positive angles measured along the indicated direction.}\label{network}
+\end{figure}
+
+Put $U=1.603>\pi-a$. All ordinary remainders are nonnegative and strict away from zero by $R(.76,\pi-.76)>0$ and the integral formula. On the central edges the following estimates hold:
+\begin{align*}
+ R(a,x)&\ge-.463x^2 &&(0\le x\le\pi-a),\\
+ R(a,x)&\ge-.399x^2 &&(0\le x\le1.3),\\
+ R(a,-y)&\ge.29y^3 &&(0\le y\le U),\\
+ R(a,-y)&\ge.46y^2 &&(U\le y\le\pi+a).
+\end{align*}
+For $x\le\pi/2$ bound $a$ above by $\pi/2$ and use monotonicity of the integral ratio. For $x\ge\pi/2$ take $a=\pi-x$ in that bound. The numerator $2(1-\cos x-x\sin x)$ then increases and the negative ratio increases. For $y\le U$ use $2\sin a(y-\sin y)$ and Taylor's inequality. For larger $y$ the ratio $(y-\sin y)/y^2$ has its minimum at an endpoint of $[U,3\pi/2]$, by differentiation.
+
+\lead{Affine bounds for the outer paths.}
+Denote by $M(v)$ the sum of the middle remainder and all three remainders on its second detour. For $0<x\le U$ the following table gives bounds of the form
+\begin{equation}\label{tilt}
+ \text{cost at deviation }u\ \ge\ \lambda xu-bx^2 ,
+\end{equation}
+whenever the cost being bounded is at most $1.19$. This restriction is harmless in each use below, since a larger cost alone covers $.463 U^2<1.19$. This comparison also works on each path separately when there are several positive deviations.
+\[
+\begin{gathered}
+\begin{array}{l|l}
+ \text{cost}&(\lambda,b)\\\hline
+ R(g,u)&(.47,.068),\ (.50,.0775),\\
+ &(-.35,.0341),\ (-.12,.004)\\
+ M(u)&(.58,.101),\ (.50,.0724),\ (-.24,.0147)\\
+ \text{corner link}&(.11,.0035),\ (-.12,.0041)
+\end{array}
+\end{gathered}
+\]
+
+We give details to account for large deviations. On a link of base magnitude at most $.47$ and deviation magnitude $v$, the integral formula gives the lower bound $R(.47,v)$ up to $\pi-.47$. On $[U,\pi-.47]$ the minimum occurs at an endpoint and exceeds $1.19$. Beyond that interval orient the deviation positively, so $z\le\pi-v$. The derivative $\partial_zR(z,v)/2$ is at most $2\sin(.47)-\cos(.47)(\pi-.47-1)<0$. Thus use $R(\pi-v,v)$, increasing there since its derivative is $-2v\cos v$. Thus such a low-cost link has $v<U$.
+
+For $M(v)$ with $v\ge0$, discard negative second-detour deviations and shrink the positive ones to sum $s=\min(v,2.2)$. They were at most $U<\pi-2(.47)$, so the cost cannot increase. Increase their bases to $.47$ in the lower bound. Pairwise averaging decreases cost because $.47+s/2<\pi/2$, giving $3R(.47,s/3)$. This is at least $.263s^2$ for $s\le U$ and $.248s^2$ up to $2.2$, by monotonicity of the ratio. At $s=2.2$ it exceeds $1.19$. On $[U,2.2]$, $R(.76,v)+.248v^2>1.19$ by the endpoint values, positive initial derivative and the sign change of the second derivative. Hence $v<U$.
+
+For a negative deviation of magnitude $y$ and nonnegative base $z$ use the polynomial $Q$ of Section~\ref{station}. Corner evaluations on $0\le y\le U$ give $Q\ge.785$ for $0\le z\le.47$ and $Q\ge.724$ for $0\le z\le.76$, by separate concavity. For $z\le.45,y\le.9$ one has $Q\ge.90$. Negative cost is increasing in magnitude up to $\pi+z$. Thus $M(-y)$ at low cost has $y<U$ and is at least $(.724+.785/3)y^2>.985y^2$ by Cauchy--Schwarz on negative second deviations. The negative slopes for $g$ and $M$ now follow by completing squares, using $.785y^2\ge.35Uy$ for $y>.9$ on the end links. For a total negative first-path deviation $-y$, $y\le U$, the same argument on its negative components gives a path cost at least $y^2/(2/.785+1/.985)>.28y^2$ when $y>0$. If an individual cost exceeds $1.19$ this last bound holds directly.
+
+It remains to check positive slopes and the two corner slopes in absolute value. For a matching sign put $v=|u|$, $p=|\lambda|$. Use $R(z,v)+kv^2$ with $(z,k)=(.45,0),(.76,.263),(.46,0)$ respectively. When $v\le x$, scale $x$ up to $U$ keeping $v/x$ fixed in the integral ratio. When $v>x$, increase $x$ to $v$ on the right of \eqref{tilt}, which increases it since $p>2b$. Thus it suffices to check
+\[
+ R(z,v)+kv^2-pUv+bU^2\ge0,\qquad 0\le v\le U .
+\]
+The second derivative $2(\cos(z+v)+k)$ is decreasing. In the order of the two slopes in each row, take tangents on the convex portion at $.49701,.53943$ for the ends, $.64005,.51079$ for the middle, and $.10109,.11059$ for the corners. Each tangent is positive throughout $[0,U]$ and the function is positive at $U$, settling the concave part. The rational checks in \texttt{general.py} evaluate the value minus $U$ times the absolute slope and check the right endpoint.
+
+\lead{Balancing.}
+The four deviations sum to zero. Suppose only $\delta_0=x$ is positive. Assign slopes $\lambda_i=(.58,-.24,-.24,-.24)$ to the four middle groups and $h_i=(.11,.11,-.12,-.12)$ to the pairs at corners between $i-1$ and $i$. Use slopes $\lambda_i-h_i$ and $\lambda_i-h_{i+1}$ on the first and last links. All appear in the table. The linear parts add to $.82 x^2$. The penalties in units of $x^2$ sum to
+\[
+\begin{gathered}
+2(.068)+2(.0341)+4(.004)+.101\\
+ {}+3(.0147)+4(.0035)+4(.0041)=.3957 .
+\end{gathered}
+\]
+Thus the exterior contributes at least $.4243x^2$. Jensen on the negative central deviations adds $.29x^3/9$. This exceeds the central loss by using $.399$ up to $1.3$ and $.463$ above it.
+
+If several deviations are positive, apply the $.50$ bounds to each positive path separately. This costs at least $.2726 x^2$ for each positive $x$. A negative magnitude $y$ costs, with its path, at least $(.28+.29y)y^2$ up to $U$, and $.46y^2$ thereafter. Let $P_+$ be the total positive deviation. At most two negatives balance it. If all positives are at most $1.3$, the negative contribution is at least $.14P_+^2$, more than $(.399-.2726)P_+^2$. Otherwise $P_+>1.3$. If both magnitudes are at least $.4$, the bound is $.396P_+^2/2$. If one is smaller or missing, the larger exceeds $9P_+/13$ and alone gives at least $.44(9P_+/13)^2$. Both exceed $(.463-.2726)P_+^2$. With no positive central deviation all four vanish, and strictness on ordinary edges gives uniqueness. This proves the relaxed result.
+
+\lead{Returning to phases.}
+If the cut reduction preserved energy, all link magnitudes were unchanged. Every noncentral face then sees at most one central link and has total absolute circulation at most $a+3(.76)<2\pi-w$. Thus the original charge was also a singleton. Uniqueness of the relaxed solution applies. By symmetry the two component sums are zero. From $H_n-H_{n+1}=2\pi(\mathbf1_{n=b_y}-1/d)$ and its vertical counterpart one gets
+\[
+ H_0=\frac{2\pi}{d}((d-1)/2-b_y),\qquad
+ V_0=-\frac{2\pi}{d}((d-1)/2-b_x)
+\]
+for a defect at $b$. For odd $d$ only the centered choice meets \eqref{period}. This proves Theorem~\ref{allodd}.
+
+
+\subsection{Even Sides and the Period Constraint}
+\begin{proposition}\label{evenlarge}
+For even $d\ge24$ there are four minimizers modulo phase. Take any of the four faces closest to the center. Impose the corresponding periods by prescribing the nearest admissible component means to zero in \eqref{dualmin}. Minimize the original energy with these means and circulation in the following convex neighborhood of the relaxed solution. Require $S=(\sum_i(\delta_i)_+^2)^{1/2}\le.33$, ordinary deviations of magnitude at most $.27$, and at most $.24$ on ordinary links with base magnitude at most $.47$. This problem is strictly convex on that neighborhood.
+\end{proposition}
+\begin{proof}
+The relaxed estimates still hold. The required component means are odd multiples of $\pi/d^2$. For the four indicated faces the smallest corrections have magnitude $\pi/d^2$. Applying them uniformly costs at most $B=2\pi^2/d^2<.03427$ by Taylor's formula and cancellation of the first variation.
+
+We first bound every link of a true minimizer by $2.85$ in magnitude. At either end of a chosen link use opposite test values $\pm1/2$. On each side set the magnitudes at longitudinal distances zero and one outward from the endpoint and transverse distances zero and one to the entries of
+$\left(\begin{smallmatrix}1/2&1/6\\1/6&1/12\end{smallmatrix}\right)$,
+with that endpoint's sign, and zero elsewhere. The squared gradient outside the chosen link sums to $7/6$ by counting, and has magnitude $1/3$ on both three-edge detours. For a link of magnitude at least $2.85$, either detour has sum of absolute angles at least $2.85-w$, even allowing a $2\pi$ wrap. Using $1-\cos t\ge.7|t|-.27$ on the principal interval, half the second variation is at most
+\[
+ \cos(2.85)+7/6-2[.7(2.85-.011)-.81]/9<0 ,
+\]
+a contradiction.
+
+Reduce a minimizer to a relaxed singleton by Lemma~\ref{cut}. Its magnitudes still do not exceed $2.85$, so positive central deviations are below $1.3$. Consider any such singleton within $B$ of optimum. If $P_+\ge1.1$, in the multiple-positive case the negative cost is at least $.186P_+^2$. Indeed use $.396/2$ if both negative magnitudes are at least $.4$, and $.46(7/11)^2$ otherwise since one exceeds $.7$. The total is at least $(.2726+.186-.399)P_+^2>B$. In the one-positive case use $(.4243+.29(1.1)/9-.399)P_+^2>B$. Therefore $P_+<1.1$. To keep track of the quadratic path bounds put
+$S=(\sum_i(\delta_i)_+^2)^{1/2}\le P_+$. In particular all the negative magnitudes lie below $U$. For several positive entries the positive paths contribute at least $.2726 S^2$, and the at most two negatives with their paths contribute at least $.14P_+^2+.29P_+^3/4$ by Jensen's inequality. For one positive entry use the coupled exterior estimate and the three negative central costs. Since $R(a,x)\ge-x^3/3$ and $\sum_i(\delta_i)_+^3\le S^3$, the respective lower bounds on the excess are
+\begin{gather*}
+ .4126 S^2-(1/3-.29/4)S^3,\\
+ .4243 S^2-(1/3-.29/9)S^3.
+\end{gather*}
+Each exceeds $B$ on $[.33,1.1]$ by the endpoint values and the absence of interior minima. At $S=.33$ both bounds exceed $.035$. Thus $S<.33$ and the ordinary remainders together cost less than $.03427+.33^3/3<.04738$. The set $S\le.33$ is convex by monotonicity of the positive part and the triangle inequality. The endpoint tests $R(.76,.27)>.048$ and $R(.47,.24)>.049$, together with the far endpoints as before, give the stated bounds.
+
+The original magnitudes exceed the reduced ones by less than $.186$ each, since increasing a magnitude below $1.92$ by $.186$ costs at least $F(.186)>.03427$. No other face can be charged since $1.571+.33+.186+3(.76+.27+.186)<2\pi-w$. The original field is therefore a singleton and in the same neighborhood about its own relaxed solution.
+
+For a curl-free variation let $h_i$ be its four central values and $D=\sum h_i^2$. Their sum is zero, hence $\sum_i h_i^4\le 7D^2/12$. Indeed write the four entries as $p+q+r,p-q-r,-p+q-r,-p-q+r$. Then $D=4(p^2+q^2+r^2)$ and the fourth-power sum is
+$4[3(p^2+q^2+r^2)^2-2(p^4+q^4+r^4)]$.
+Cauchy--Schwarz gives the bound. Since $\cos(a+\delta_i)\ge-(\delta_i)_+$ for these principal angles, the central contribution to half the Hessian is at least $-S\sqrt{7/12}\,D\ge-.255D$. Each end link has cosine at least $\cos(.69)>.771$, and each middle link together with its second detour has effective coefficient at least $\cos(1.03)+\cos(.71)/3>.767$ by Cauchy--Schwarz. Applying that inequality again on the first paths gives $.767D/3>.255D$ if $D>0$. If $D=0$, ordinary edges give strict positivity for any nonzero variation.
+
+Translate defects to a common cell for comparison. Reflection of dual flows flips one mean at a time, preserving the neighborhood and cost. Interpolation with a reflection strictly lowers cost if it reduces an absolute mean. Over all cells the permitted means are independently odd multiples of $\pi/d^2$, with the cell fixed modulo $d$ by the two choices as follows from the formulas for $H_0,V_0$. Thus only the four nearest means minimize, all with equal value. Translate back and integrate.
+\end{proof}
+At side two, $a_2=8$. The three axis entries agree and the fourth phase is arbitrary, since links across the opposite seams have canceling cosines. Appendix~\ref{small} covers the remaining ten even sides by a finite comparison. Taken together, the results give the full phase-class count for square dimensions under the gluing convention \eqref{period}.
+
+\section{The Limiting Additive Gap}\label{gaplimit}
+Let $\Lambda=(\Z+\tfrac12)^2$ and $V(p)=(p_1+\ii p_2)/|p|$. On its oriented nearest-neighbor edges let $\beta$ be the principal increments of $\arg V$. Write $D\xi(p,q)=\xi(q)-\xi(p)$ for a real phase edit. Sums count each edge once.
+\begin{theorem}\label{gapinf}
+Through odd $d$ the scaled additive gap $A_d(f_d)-a_d$ converges to the finite number
+\[
+ \Gamma=\sup_{\xi:\Lambda\to\R\ \mathrm{finitely\ supported}}
+ 2\sum_e [\cos(\beta_e+D\xi_e)-\cos\beta_e].
+\]
+The rational calculation specified below encloses it as
+\[
+ \boxed{0.06291980688<\Gamma<0.06291980691.}
+\]
+\end{theorem}
+\begin{proof}
+We distinguish the transfer of the candidate from the limit of the minimum. With $h=1/d$ take the unit-period Gaussian Zak function
+\[
+ Z(x,y)=e^{-\pi x^2}\sum_{n\in\Z}\exp(-\pi n^2-2\pi n(x+\ii y)).
+\]
+It obeys the same gluing rule and has a simple zero at $b=(1/2,1/2)$ and no other zero modulo periods. Indeed the terms cancel in pairs at $b$, and applying the argument principle to the holomorphic sum on a translated period square gives one zero counted with multiplicity, by its two transformation laws. We use Park's transfer estimate \cite[Sec.~3, (U14)]{Park}: the phase-normalized samples of $Z$ have energy differing from $A_d(f_d)$ by $o(1)$ on odd sides. In this formula the magnetic phase is $2\pi x h$ on upward edges.
+
+Write $G=-\log |Z|$, a periodic function. Near $b$ it equals $-\log|x+\ii y-b_1-\ii b_2|$ plus a smooth function with value $c_0$ at $b$. By the Cauchy--Riemann equations the vector of phase derivatives after subtraction of $(0,2\pi x)$ equals $(G_y,-G_x)$. Let $\beta^h$ be its exact line integrals along mesh edges. They are valid lifted angles for the sampled array, with circulation $2\pi(\mathbf1_b-h^2\mathbf1)$, identifying $b$ with the central face. Let $s^h=C^\top U^h$ where $U^h$ is $G$ at face centers except for the central value $\log d+c_0$.
+
+Measure distances from the central face in mesh steps by the shortest periodic distance $r$ to the edge midpoint. Uniformly for $r\ge3$,
+\[
+ |\beta^h|+|s^h|\le C_1/r,\qquad |\beta^h-s^h|\le C_2/r^2 .
+\]
+Indeed the continuum derivatives of orders one and two are bounded by constants times the corresponding inverse powers of the distance. Both expressions approximate the same component at the midpoint multiplied by $h$. At fixed offsets, $\beta^h\to\beta$ and $s^h\to s=C^\top U$ where $U(j)=-\log|j|$ on nonzero integer faces and $U(0)=0$. In particular $\sin\beta-s\in\ell^2$. For sufficiently small $h$ the angles $\beta^h$ are principal, by the estimates outside a fixed box and the fixed-offset limits within it.
+
+Take the centered convex optimum $z^h$ of Theorem~\ref{allodd}. Then $y^h=z^h-\beta^h$ has zero real curl, so $\sum s^h y^h=0$. The difference of optimum and sampled energies is a sum of terms
+\[
+ L^h_e(y)=2[\cos\beta^h_e-\cos(\beta^h_e+y)]-2s^h_e y .
+\]
+Off a fixed box these are at least $c y^2-C_3/r^4$ at $y=y^h_e$, for some $c>0$. Indeed the two angles are in $[-.76,.76]$ there, so the quadratic remainder is at least $\cos(.76)y^2$ and the residual linear coefficient is $O(r^{-2})$. Inside the box all terms are bounded. Since the sum is nonpositive, the squared norms of $y^h$ are uniformly bounded.
+
+Take a subsequence realizing the lower limit of this difference and then a pointwise converging subsequence in centered coordinates. Its limit $y$ is square summable, curl-free and zero on the four central edges since $a\to\pi/2$. Also $|\beta+y|\le.76$ on ordinary links. After adding the summable lower correction above, Fatou's lemma gives a lower bound by
+\[
+ \mathcal L(y)=\sum_e\{2[\cos\beta_e-\cos(\beta_e+y_e)]-2s_e y_e\}.
+\]
+Here one can extend summands outside each centered period square by zero. This functional is continuous in the strong $\ell^2$ norm, by the square-summable linear coefficient and the Lipschitz derivative of cosine. Finite-support gradients are dense among curl-free $\ell^2$ fields. In fact a curl-free vector orthogonal to all such gradients is divergence-free. Each component is then discrete harmonic and square summable, hence zero by the maximum principle. For a finite gradient $\sum s_eD\xi_e=0$ by summation by parts. The lower bound is therefore at least $-\Gamma$. Conversely any fixed compact edit can be transplanted to the sampled array, and its gain converges by local convergence. These comparisons prove finiteness, $\mathcal L(y)=-\Gamma$, and the asserted limit.
+
+\lead{A two-sided numerical certificate.}
+For a compact trial edit set $z=\beta+D\xi$ and $G_0=-\mathcal L(D\xi)$. Require zero central deviations and ordinary angles satisfying $|z_e|\le\arccos(.72)$. Let $W$ be any face array agreeing with $U$ outside a finite box. Then
+\begin{equation}\label{residual}
+ G_0\le\Gamma\le G_0+\frac{1}{.72}\|\sin z-C^\top W\|_2^2 .
+\end{equation}
+Indeed interpolate between $D\xi$ and the limiting $y$. On ordinary edges the cosine stays above $.72$, while the central edges are fixed. The first variation pairs with $2(\sin z-C^\top W)$ since $W-U$ has finite support. Completing squares gives \eqref{residual}.
+
+In \texttt{gap.py} a sine-transform iteration proposes integers for the trial and the dual potential. No accuracy of that iteration is assumed. Put $R=512$, $P=2^{47}$, $B=2^{88}$. Use $\tan(\xi/2)=k/P$ with $|k|\le P/10$ inside $|p|_\infty<R$ and zero outside. The edits are antisymmetric under reflections and invariant under quarter-turns. Set $W$ to multiples of $1/P$ on integer faces of maximum norm at most $R$, with square symmetry. The code checks every horizontal midpoint $(i,j+1/2)$, $|i|\le R$, $|j+1/2|\le R+1/2$, using reflections and counting the vertical copy. Rational rotations and integer square roots give the cosines and sines. Specifically, for denominator $\sqrt N$ from the two doubled lattice radii, replacing it by $\lfloor B\sqrt N\rfloor/B$ and flooring the scaled quotient changes each component by less than $3/B$ since its modulus is at most one and $N\ge1$. The ordinary cosine check includes this error. There is no $2\pi$ ambiguity because $|\beta|\le\pi/2$ and $|\xi|\le.2$.
+
+For exterior values $-\log\sqrt n$, let $m=\lfloor\log_2 n\rfloor$. Use
+\[
+ -m\,\operatorname{arctanh}(1/3)
+ -\operatorname{arctanh}((n-2^m)/(n+2^m)).
+\]
+At the sampled boundary $m\le20$. Summing 33 odd terms rounded down at scale $B$ leaves a tail before scaling at most $3^{-67}/(67(1-1/9))$. The absolute allowance $4096/B$ per residual covers both potential values and sine.
+
+Outside the sampled region there is no gain. For midpoint modulus $r\ge R+1$ the residual is at most $.34/r^3$. Indeed take the complex ratio $\delta$ of a half-step to the midpoint, $|\delta|=1/(2r)$. The phase difference uses the imaginary part of $\log(1+\delta)-\log(1-\delta)$ and the transverse logarithmic difference uses the negative real part of the same expression with $\ii\delta$ in place of $\delta$ (orient the edge horizontally). Linear terms agree. The two tails total at most $4|\delta|^3/[3(1-|\delta|^2)]$ and $|\sin\beta-\beta|\le(2|\delta|/(1-|\delta|^2))^3/6$. The shell of midpoints of maximum norm in $[n,n+1)$ has $16n+4$ edges, so the squared tail is below $1/(2R^4)$. Inserting these outward bounds into \eqref{residual} yields the displayed interval.
+\end{proof}
+
+\input{constants.tex}
+\input{response.tex}
+\section{A Uniform Descent in All Remaining Sizes}\label{uniform}
+Let $h=(d-1)/2$. In doubled offsets from the cell center $(d/2,d/2)$ multiply the rotations of $(-3,-1)$ by $b=(1300+51\ii)/1301$ and their reflections by $\bar b$. Thus the first ordinary site is $(h-1,h)$. The orbits are disjoint for $d\ge5$, $|b|=1$, and \eqref{sym} preserves reality and Fourier invariance. Write $\beta=\arg b$, and denote the decrease in $A_d$ by $\Delta_d$.
+
+\begin{theorem}\label{uniformthm}
+For odd $d\ge5$ this perturbation has its smallest decrease at $d=5$, with $\Delta_5>0.0385510$. Moreover $\Delta_d=\Delta_\infty+O(d^{-2})$ with $\Delta_\infty=0.053288464858\ldots$.
+\end{theorem}
+
+Write $R_d+\ii T_d$ for the transported sum of the four neighbors divided by the phase at $(h-1,h)$. Let $\gamma_d$ be the signed angle on the edge from the reflected site to this site, including the transport factor. The derivative when varying the angle $\beta$ from zero is $-16T_d$. Adding the eight single-site decreases counts incorrectly the four edges joining the two orbits. On each such edge the necessary correction is
+$2[\cos(\gamma_d+2\beta)-2\cos(\gamma_d+\beta)+\cos\gamma_d]$.
+Consequently
+\begin{equation}\label{repair}
+ \Delta_d=\frac{16}{1301}\left(51T_d-R_d-\cos(\gamma_d+\beta)\right).
+\end{equation}
+
+\lead{Finite part.}
+The interval procedure below gives $T_5>.15$ and $T_d>.1629$ for the 48 odd integers $7\le d\le101$. Thus for the latter sides \eqref{repair} gives $\Delta_d\ge16(51\cdot.1629-5)/1301>.0406$. For $d=5$ direct evaluation gives the interval in Table~\ref{values}.
+
+Here are details of the reproducible finite calculation. For each $N=d^2$ form intervals for $\exp(2\pi\ii/N)$ using the sine and cosine series through degree 59 with error $1/60!$, then multiply to obtain its powers. Enclose $\pi$ by Machin's identity and alternating series. Put $J=(N-1)/2$ and start with $r_{J+1}=1$. For $j=J,\ldots,1$ set
+\[
+ r_j=(4-2\cos(2\pi j/N)-t-r_{j+1})^{-1}.
+\]
+Bisect $[0,7/N]$ (rounding the right endpoint up) 32 times using the sign of $r_1+t/2-1$. Verify opposite endpoint signs and positivity of every denominator over the final bracket. A root there gives a positive even eigenvector and hence the ground vector. Reconstruct $g_j=\prod_{i=1}^j r_i$ and evaluate the five necessary Zak phases by interval summation and normalization. All operations are rounded outwards to multiples of $10^{-72}$. No eigenvalue error estimate from an ordinary floating-point solver is needed. The files \texttt{verify\_odd.py} and \texttt{finite\_witness.py} give the full certificate. The latter checks Table~\ref{values} in phase and original coordinates using a separate forward recurrence at side five. The root $t_*$ is independently enclosed by bisection in $\tan(t_*/2)$ in \texttt{optimal25.py}.
+
+\lead{Uniform estimates.}
+For the rest of the proof take $d\ge103$. All estimates below already hold at $d\ge61$. Set $t=d/2$, $\phi=\pi/(2d)$, and
+\[
+\begin{gathered}
+H_j=e^{\ii\phi}Z_g(h-j,h),\quad \theta_j=\arg H_j,\\
+ j=0,1,2,\quad H_0=X+\ii Y .
+\end{gathered}
+\]
+The diagonal identity gives $\theta_0=\pi/4+\pi/(4d^2)$. For $\ell=0,\ldots,h$ set $k=2\ell+1$, $a=kt$, $\kappa_\ell=1$ except $\kappa_h=1/2$, and
+\[
+ A=g_{a-1/2},\quad B=g_{a+1/2},\quad L=A-B,\quad S=A+B .
+\]
+Primes and double primes denote offsets $3/2$ and $5/2$ in place of $1/2$. All differences are nonnegative and vanish at the last pair by reflection. Pair indices $\ell,-\ell-1$ in the Zak sum to get
+\[
+ H_0=\sum_{\ell=0}^h\kappa_\ell(-1)^\ell
+    [\cos(k\phi)L+\ii\sin(k\phi)S] .
+\]
+For $H_1,H_2$ use the primed and doubly primed quantities. The half weight prevents double counting at the periodic endpoint.
+
+For $t-3/2\le j\le J$ one has $c_j>0$. For $j\le2d$ the potential is at least $36j^2/d^4$ by the sine Taylor bound at arguments up to $2\pi/61$, and it increases through $J$. For $j=t\pm1/2$ and $1\le l\le d$ we have $d^2 c_{j+l}\ge36(.47+l/d)^2-7$. The slope comparison from Lemma~\ref{nv} with this expression gives $s_{j+d}\le s_j/10$. Also
+\[
+ g_j-g_{j+d}=d\,s_{j+d}+\sum_{l=1}^d l c_{j+l}g_{j+l}
+\]
+gives $g_{j+d}\le g_j/20$. Indeed the integrals of $36(.47+x)^2-7$ weighted by $1-x$ and $x$ on $[0,1]$ are $9.1162$ and $20.7562$. For subsequent steps $j\ge1.47d$, $c_{j+l}\ge70/d^2$ and both ratios are at most $1/36$. All full steps here require $j+d\le J$. At the last pair $\kappa_h S_h=g_J\le A_{h-1}/36$.
+
+Using the bounds $L_\ell\le L_0/(10\cdot36^{\ell-1})$ and $\kappa_\ell S_\ell\le S_0/(20\cdot36^{\ell-1})$ for $\ell\ge1$, geometric summation gives
+\[
+\begin{gathered}
+\sum\kappa L<1.104 L_0,\quad \sum\kappa k^2 L<2 L_0,\\
+ \sum\kappa kS<1.158 S_0,\quad\sum\kappa k^3S<2.54 S_0 .
+\end{gathered}
+\]
+Hence $X>.89L_0$ and $Y>1.30 S_0/d$, using $|\sin k\phi|\le k\sin\phi$. As $1<Y/X\le1+2/d^2$,
+\begin{equation}\label{mom}
+\begin{gathered}
+\sum\kappa k^2L<2.25X,\quad \sum\kappa kS<.9dX,\\
+ \sum\kappa k^3S<2dX .
+\end{gathered}
+\end{equation}
+The recurrence gives $L'=3L+E$, $S'=S+F_0$, with $E=c_-A-c_+B$, $F_0=c_-A+c_+B$, where $c_\pm=c_{a\pm1/2}$. Applying it again gives $L''=5L+2E+E'$, $S''=S+2F_0+F'_0$. The primed errors use primed values and offset $3/2$. At offset $s=1/2$ or $3/2$,
+\[
+ 0\le c_-\le c_+\le\min(4,12k^2/d^2),\qquad
+ c_+-c_-\le 8\pi^2ks/d^3
+\]
+by the sine upper bound and cosine difference formula, with equality of the coefficients at the periodic endpoint. Thus
+$|E|\le12k^2L/d^2+20kS/d^3$, $F_0\le12k^2S/d^2$,
+$0\le L'\le7L$ and $S'\le5S$. Use the primed quantities and replace 20 by 60 for the next step.
+
+By \eqref{mom} and $|\sin k\phi|\le k\phi$, the absolute real and imaginary errors for $H_1-(3X+\ii X)$ are bounded by $(45,40)X/d^2$, respectively. The corresponding bounds for $H_2-(5X+\ii X)$ are $(549,268)X/d^2$. For example $549=90+12\cdot7\cdot2.25+60\cdot5\cdot.9$ and $2+84\pi<268$. Taking arcsines of the Euclidean error divided by the approximating modulus gives
+\[
+\begin{gathered}
+|\theta_1-\arctan(1/3)|\le20/d^2,\\
+ |\theta_2-\arctan(1/5)|\le121/d^2 ,
+\end{gathered}
+\]
+using $\arcsin x\le x/\sqrt{1-x^2}$.
+The four angles in the transported sum are
+\[
+ \theta_0-\theta_1,\quad \theta_2-\theta_1,\quad
+ \pi/4-3\pi/(4d^2)-\theta_1,\quad -2\theta_1+3\pi/d^2 .
+\]
+The last equals $-\gamma_d$. These follow from the two horizontal neighbors, the diagonal phase and the seam reflection. The sum of absolute angle errors from their limits is below $234/d^2$. Thus $R_d,T_d$ are within $234/d^2$ of
+\[
+ R_\infty=4/\sqrt5+8/\sqrt{65}+4/5,\qquad
+ T_\infty=2/\sqrt5-1/\sqrt{65}-3/5 .
+\]
+These bounds imply $T_d>0$. Using the limiting angle $\gamma_\infty=2\arctan(1/3)$ in \eqref{repair} gives
+\[
+\begin{gathered}
+\Delta_\infty=\frac{16}{1301}
+ \left(51T_\infty-R_\infty-\frac{4\cos\beta-3\sin\beta}{5}\right),\\
+ |\Delta_d-\Delta_\infty|\le151/d^2 .
+\end{gathered}
+\]
+The error uses $|\gamma_d-\gamma_\infty|\le(40+3\pi)/d^2$. For $d\ge103$ this proves $\Delta_d>.039$. Together with the finite comparisons this proves Theorems~\ref{uniformthm} and \ref{main}.
+
+\section{Discussion}
+The one-site calculation answers the exact optimization question already at dimension 25. The classification and asymptotic analysis address two further issues. The prescribed periods select the defect location and give an even-side penalty of order $d^{-2}$. In contrast, relaxation of the lattice vortex yields an order-one improvement over the Hermite window. This explains how the relative limit in \cite{Park} coexists with a strictly positive limiting difference.
+
+The eight-site gain is strictly below $\Gamma$. Appendix~\ref{support} quantifies the obstruction for sparse edits. Theorem~\ref{supportlaw} gives a further distinction between energy and entrywise agreement. If the scaled excess over the minimum is $O(d^{-4-\nu})$ for any fixed $\nu>0$, the fraction of entries agreeing within $O(d^{-2-\nu})$ tends to zero, uniformly in the common phase. This conclusion allows individual changes to be very small. The convex characterization gives a method to compute the optimal window itself. The even-side proof uses an integer certificate below side 24. A uniform argument avoiding that computation would be valuable. The count concerns phase classes of generators under the prescribed lattice and boundary conditions.
+\appendix
+\section{Extension of the Defect Comparison to Dimension 49}\label{fortynine}
+This appendix is independent of the counterexample. The larger cell permits one more detour for each of the four central edges. We give the details because the nonconvex central edges cannot simply be estimated by a positive quadratic form.
+
+\begin{proposition}
+At $d=7$ the following array is a global minimizer, unique modulo constant phase. Set $\alpha=\pi/49$. On the axes set the array to one. In the positive centered quadrant use diagonal phases $j^2\alpha$, and phases $p,q,r$ at $(1,2),(1,3),(2,3)$. Obtain the transposed entries by the rule $t_{ji}=2ij\alpha-t_{ij}$. Extend by evenness, conjugation and the seam rule. Take a stationary triple in the closed box of common half-width $.00002$ about $(.09404,.05555,.18249)$.
+\end{proposition}
+\begin{proof}
+The torques at the three free sites are
+\begin{align*}
+T_1&=-\sin p+\sin(4\alpha-p)\\
+ &\quad+\sin(3\alpha-p)+\sin(q-2\alpha-p),\\
+ T_2&=-\sin q+\sin(r-q)\\
+ &\quad+\sin(p+2\alpha-q)-\sin(2q+2\alpha),\\
+ T_3&=\sin(q-r)+\sin(9\alpha-r)\\
+ &\quad+\sin(8\alpha-r)-\sin(2r+4\alpha).
+\end{align*}
+Each is increasing in the other variables where they occur. At the lower corner all three exceed $.00003$, and at the upper corner all are below $-.00003$. The partial derivatives of the energy are $-16T_i$, so a minimum on the box is interior. By the symmetries this gives a stationary array on the entire phase torus.
+
+The nonzero absolute angles, counted eight times each, are
+\[
+ \alpha,\ p,\ q,\ 3\alpha-p,\ 4\alpha-p,\ r-q,\ 2\alpha+p-q,\ 8\alpha-r,\ 9\alpha-r,
+\]
+together with $2q+2\alpha,\ 2r+4\alpha,\ 24\alpha$ counted four times each. The energy is below $12.34$. Two or more positive charges cost at least $4[.7(2\pi-2\alpha)-1.08]>12.9$. The same translated comparison as in Theorem~\ref{even} therefore applies. Every ordinary edge has $|z|<.622$ and is strictly supported at its tangent by the integral estimate, as $R(.622,\pi-.622)>0$.
+
+Put $a=24\alpha$, $U=1.603>\pi-a$. The edge $(3,3)$ to $(4,3)$ has a first detour through $(3,2),(4,2)$ with angles $g,c,g$ where $g=9\alpha-r\in(.394,.395)$ and $c=2r+4\alpha\in(.621,.622)$. The middle edge has its own detour through $(3,1),(4,1)$ with angles $r-q,2q+2\alpha,r-q$, all in $(.126,.24)$. Rotating produces four groups with 28 distinct edges. Across each detour the deviations sum to the deviation on its replaced edge.
+
+For a positive central deviation $x$, let $v$ be the middle-edge deviation. If $v\ge0$ the second detour costs at least $.30\min(v,U)^2$. Indeed a positive deviation beyond $\pi-2z$ there costs more than one. Otherwise discard negatives and shrink the positives to sum $s=\min(v,U)$, then increase all base angles to $.24$ in the integral lower estimate. For two nonnegative deviations of sum at most $U$, averaging them can only reduce this last cost since the cosine at $.24$ plus their half-sum is positive. Thus the lower bound is $3R(.24,s/3)\ge.30s^2$. If $v>U$ this already exceeds $.291x^2$. A positive deviation beyond $\pi-2g$ on a first detour end likewise suffices.
+
+Otherwise discard negatives and shrink positives in the first detour to sum $x$, retaining the extra quadratic for the middle term. The scaled integral argument of \eqref{path} and the inequalities
+\[
+\begin{gathered}
+R(.395,y)\ge.88y-.234,\\
+ R(.622,y)+.30y^2\ge.88y-.192,\qquad 0\le y\le U
+\end{gathered}
+\]
+give a cost at least $(.88U-.660)x^2/U^2>.291x^2$.
+To verify the inequalities, subtract $.88y$, use tangents at $.575,.462$ respectively on the convex portions and check $U$ on the concave portions. The slopes have modulus below $.0005$ and the second derivatives change sign at most once.
+
+For a negative deviation of magnitude $y\le U$ discard positive deviations and shrink negative magnitudes as in \eqref{path}. If the middle magnitude must be shrunk, shrink its detour to the same magnitude. The corner bounds for $Q$ are $.90,.81,.825$ respectively for the $g,c$ and second-detour intervals. The middle term thus gains $.825/3=.275$. Weighted Cauchy--Schwarz gives a total path cost at least $y^2/(2/.90+1/1.085)>.318y^2$ for $y>0$. Since $Q(a,y)\ge.032+.285y$, the negative total is at least $.35y^2+.285y^3$. For $y>U$ the central edge alone gives $.35y^2$ as before.
+
+The positive core ratios exceed $-.444$ throughout and $-.371$ for $x\le1.3$. Thus positive totals exceed $-.153x^2$ and $-.080x^2$ respectively. The closing inequalities are $.35/2>.153$, $.35/3>.080$ and $.35/3+.285(1.3)/9>.153$. Balancing as before gives strict improvement over any nonzero deviation in the sense that the competitor costs more. With zero deviations the loop periods force zero translation modulo seven, giving uniqueness. The independent inequalities for this argument are checked in \texttt{scalar7.py} with rational enclosures. This argument requires no numerical eigenvectors, and the comparison here applies to the full phase torus.
+\end{proof}
+
+\input{support.tex}
+\input{small.tex}
+\section*{Research Methods and AI Disclosure}
+Abhinav Nigam directed this investigation and requested adversarial tests. OpenAI's GPT-6.3 Astra, used through Codex, generated substantial parts of the mathematical arguments and results, the Lean formalization, the verification programs, the figures, the literature searches and the manuscript. Additional AI agents reviewed the arguments. This version is a research draft. Independent human review of the mathematics, computations and references is pending.
+\lead{Data and verification.} All data are mathematical or computational. The \href{https://github.com/AbhinavNigam123/finite-gabor-windows/releases/tag/v1.0.0}{supplement (GitHub, v1.0.0)} contains the rational inequalities, the limiting residual check and the Lean 4.24.0 source. Decimal bounds in the proofs are rational. Floating-point trial vectors enter the limiting calculation only after conversion to checked integer witnesses.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{LS} M. Lammers and S. Stampe, ``The finite Balian--Low conjecture,'' in \emph{Proc. Int. Conf. Sampling Theory Appl. (SampTA)}, 2015, pp.~139--143, \href{https://doi.org/10.1109/SAMPTA.2015.7148867}{doi: 10.1109/SAMPTA.2015.7148867}.
+\bibitem{Park} J. Park, ``Relative asymptotic optimality of finite Hermite Gabor windows,'' \href{https://arxiv.org/abs/2612.12331v1}{arXiv:2612.12331v1}, 2026.
+\bibitem{NO} S. Nitzan and J.-F. Olsen, ``Balian--Low type theorems in finite dimensions,'' \emph{Math. Ann.}, vol.~373, pp.~643--677, 2019, \href{https://doi.org/10.1007/s00208-018-1719-3}{doi: 10.1007/s00208-018-1719-3}.
+\bibitem{NP} M. Northington V and J. Park, ``Balian--Low theorems in several variables,'' in \emph{Approximation Theory XVI}, Springer, 2021, pp.~181--206, \href{https://doi.org/10.1007/978-3-030-57464-2_10}{doi: 10.1007/978-3-030-57464-2\_10}.
+\bibitem{FF} L. R. Ford, Jr., and D. R. Fulkerson, ``Maximal flow through a network,'' \emph{Canad. J. Math.}, vol.~8, pp.~399--404, 1956, \href{https://doi.org/10.4153/CJM-1956-045-5}{doi: 10.4153/CJM-1956-045-5}.
+\bibitem{COR} M. Cicalese, G. Orlando, and M. Ruf, ``The $N$-clock model: Variational analysis for fast and slow divergence rates of $N$,'' \href{https://arxiv.org/abs/2012.09548}{arXiv:2012.09548}, 2020.
+\bibitem{DLMF} F. W. J. Olver \emph{et al.}, Eds., \emph{NIST Digital Library of Mathematical Functions}, Jacobi triple product, \href{https://dlmf.nist.gov/20.5.E3}{Eq.~20.5.3}.
+\bibitem{Mityagin} B. S. Mityagin, ``The zero set of a real analytic function,'' \emph{Math. Notes}, vol.~107, pp.~529--530, 2020, \href{https://doi.org/10.1134/S0001434620030189}{doi: 10.1134/S0001434620030189}.
+\end{thebibliography}
+\end{document}
