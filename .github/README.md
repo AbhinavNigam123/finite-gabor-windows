@@ -23,4 +23,4 @@ The graph lemma in “A Reduction by Cuts” also follows from [Garroni, Petrach
 
 ## Research methods
 
-Abhinav Nigam directed the investigation. OpenAI’s GPT-6.3 Astra through Codex generated substantial parts of the mathematics, proofs, Lean formalization, verification code, figures, literature searches and manuscript. AI tools also assisted with internal checks and this notice. The [original draft](https://github.com/AbhinavNigam123/finite-gabor-windows/blob/v1.0.0/math/hermite.pdf) includes the full disclosure.
+I directed the investigation. OpenAI’s GPT-6.3 Astra through Codex generated substantial parts of the mathematics, proofs, Lean formalization, verification code, figures, literature searches and manuscript. AI tools also assisted with internal checks and this notice. The [original draft](https://github.com/AbhinavNigam123/finite-gabor-windows/blob/v1.0.0/math/hermite.pdf) includes the full disclosure.
