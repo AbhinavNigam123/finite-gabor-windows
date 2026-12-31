@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: "Please cite the Hexagon preprint for the mathematical results and the tagged release for the code."
+type: "software"
+title: "Optimal finite Gabor windows and the additive gap of the Hermite construction: code and verification files"
+authors:
+  - family-names: "Nigam"
+    given-names: "Abhinav"
+    orcid: "https://orcid.org/0009-0001-2329-6356"
+repository-code: "https://github.com/AbhinavNigam123/finite-gabor-windows"
+version: "1.0.0"
+date-released: "2026-12-27"
+preferred-citation:
+  type: "article"
+  status: "preprint"
+  title: "Optimal Gabor windows and the failure of the finite Balian–Low minimization conjecture"
+  authors:
+    - family-names: "Nigam"
+      given-names: "Abhinav"
+      orcid: "https://orcid.org/0009-0001-2329-6356"
+  journal: "Hexagon preprint 2612.11557"
+  year: 2026
+  url: "https://hexagonmath.org/2612.11557"
